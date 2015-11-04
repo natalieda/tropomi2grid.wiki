@@ -120,24 +120,24 @@ uberftp -rm -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/project
 * Transfer files:
 
 ```sh
-globus-url-copy file:///${PWD}/file gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/file # transfer file from UI or worker node to Grid Storage
+globus-url-copy -vb file:///${PWD}/file gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/file # transfer file from UI or worker node to Grid Storage
 ```
 
 ```sh
-globus-url-copy gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/file file:///${PWD}/file2 # transfer file from Grid Storage to UI or worker node
+globus-url-copy -vb gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/file file:///${PWD}/file2 # transfer file from Grid Storage to UI or worker node
 ```
 
 * Recursive download
 
 ```sh
-globus-url-copy -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/testdir/ file:///${PWD}/testdir/ # transfer a directory from the Grid Storage to the UI or worker node
+globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/testdir/ file:///${PWD}/testdir/ # transfer a directory from the Grid Storage to the UI or worker node
 ```
 
 * Recursive upload
 
 ```sh
 # first create the test directory on the Grid storage
-globus-url-copy -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/testdir/ # transfer a directory from UI or worker node to Grid Storage
+globus-url-copy -vb -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/testdir/ # transfer a directory from UI or worker node to Grid Storage
 ```
 
 > Run the Grid job again and fetch the output image from the Grid storage this time ...
