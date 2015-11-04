@@ -50,8 +50,88 @@ cp /tmp/tropomi/convert .
 display output.png
 ```
 
-You also need to specify in the JDL the content of the in- and output sandboxes. These sandboxes allow you to transfer data to or from the Grid. The input sandbox contains all the files that you want to send with your job to the worker node, like e.g. a script that you want executed. The output sandbox contains all the files that you want to have transferred back to the UI.
+* Create the `jdl` file:
+
+In the JDL specify the content of the in- and output sandboxes. These sandboxes allow you to transfer small files to or from the Grid. The input sandbox contains all the files that you want to send with your job to the worker node, like e.g. a script that you want executed. The output sandbox contains all the files that you want to have transferred back to the UI.
+
+```sh
+cp /tmp/tropomi/fractals.jdl .
+cp /tmp/tropomi/wrapper.sh .
+```
+
+* Submit the job to the Grid:
+
+```sh
+glite-wms-job-submit -d $USER -o jobIds fractals.jdl
+```
+* Check the job status from command line and your browser:
+
+```sh
+glite-wms-job-status https://wms2.grid.sara.nl:9000/6swP5FEfGVZ69tVB3PwnDQ #replace with your jobID
+#or
+glite-wms-job-status -i jobIds
+```
+
+* Get the job output to the UI:
+
+```sh
+glite-wms-job-output --dir . -i jobIds
+```
+
+## Grid Storage
+
+The backend of Grid storage at SURFsara is `dcache`. The storage element located at SURFsara is accessible from any Grid cluster or UI for storing and retrieving large amounts of data. It consists of magnetic tape storage and hard disk storage and both are addressed by a common file system.
+
+You can refer to your files on the Grid with two different ways depending on which storage client you use to manage your files:
+
+* Transport URL or TURL:
+
+```sh
+gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/
+```
+
+* Storage URL or SURL:
+
+```sh
+srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/
+```
+
+The InputSandbox and OutputSandbox attributes in the JDL file are the basic way to move files to and from the User Interface (UI) and the Worker Node (WN). However, when you have large files (from about 100 MB and larger) then you should not use these Sandboxes to move data around. Instead you should use a Grid Storage client, such as `uberftp` and `globus-url-copy`.
+
+* Listing directories:
+
+```sh
+uberftp -ls gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/
+```
+
+* Make a directory:
+
+```sh
+uberftp -mkdir gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/
+```
+
+* Remove a file or directory:
+
+```sh
+uberftp -rm gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/testdir/file
+uberftp -rm -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/testdir/
+```
+
+* Transfer files:
+
+```sh
+globus-url-copy file:///`pwd`/file gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/file # transfer file from UI or worker node to Grid Storage
+```
+
+```sh
+globus-url-copy gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/file file:///`pwd`/file2 # transfer file from Grid Storage to UI or worker node
+``
 
 
+
+
+
+
+## Next: Staging
 ## Next: Pilot jobs
 
