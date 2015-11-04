@@ -125,13 +125,11 @@ globus-url-copy file:///`pwd`/file gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.
 
 ```sh
 globus-url-copy gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/file file:///`pwd`/file2 # transfer file from Grid Storage to UI or worker node
-``
+```
 
-
-
-
-
+* Run the Grid job again and fetch the output from the Grid storage this time ...
 
 ## Next: Staging
+
 ## Next: Pilot jobs
 
