@@ -140,6 +140,13 @@ globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/
 globus-url-copy -vb -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/testdir/ # transfer a directory from UI or worker node to Grid Storage
 ```
 
+* Python libraries:
+
+```sh
+export PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/canopy-1.5.5/Canopy_64bit/User/bin:$PATH
+export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/canopy-1.5.5/Canopy_64bit/User/lib:$LD_LIBRARY_PATH
+```
+
 > Run the Grid job again and fetch the output image from the Grid storage this time ...
 
 ## Next: Staging
