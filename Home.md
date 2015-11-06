@@ -151,11 +151,33 @@ export PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/bin:$PATH
 export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
 ```
 
-* JDL requirements, e.g. add the following line in the `.jdl` file to exclude a specific site:
+## JDL requirements
+
+* To exclude a specific site, add the following line in the `.jdl`:
 
 ```sh
 Requirements=(!RegExp("iihe.ac.be", other.GlueCEUniqueID));
 ```
+
+* To schedule the jobs on a specific site, add the following line in the `.jdl`:
+
+```sh
+Requirements=(RegExp("gina", other.GlueCEUniqueID));
+```
+
+* Request 3 cores per job on the same node, add in the `.jdl`:
+
+```sh
+SmpGranularity = 3;
+CPUNumber = 3;
+```
+
+* Check which clusters match your jdl requirements:
+
+```sh
+glite-wms-job-list-match -a <your_jdl>
+```
+
 
 ## Next: Staging
 
