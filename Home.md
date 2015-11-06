@@ -147,8 +147,8 @@ globus-url-copy -vb -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl
 * Python libraries:
 
 ```sh
-export PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/canopy-1.5.5/Canopy_64bit/User/bin:$PATH
-export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/canopy-1.5.5/Canopy_64bit/User/lib:$LD_LIBRARY_PATH
+export PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/bin:$PATH
+export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
 ```
 
 * JDL requirements, e.g. add the following line in the `.jdl` file to exclude a specific site:
