@@ -142,15 +142,6 @@ globus-url-copy -vb -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl
 
 > Run the Grid job again and fetch the output image from the Grid storage this time ...
 
-## Other
-
-* Python libraries:
-
-```sh
-export PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/bin:$PATH
-export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
-```
-
 ## JDL requirements
 
 * To exclude a specific site, add the following line in the `.jdl`:
@@ -178,6 +169,14 @@ CPUNumber = 3;
 glite-wms-job-list-match -a <your_jdl>
 ```
 
+## Other
+
+* Python libraries:
+
+```sh
+export PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/bin:$PATH
+export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
+```
 
 ## Next: Staging
 
