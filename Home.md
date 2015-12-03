@@ -174,8 +174,8 @@ glite-wms-job-list-match -a <your_jdl>
 * Python libraries:
 
 ```sh
-export PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/bin:$PATH
-export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/cvmfs.tree/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
+export PATH=/cvmfs/softdrive.nl/anatolid/anaconda-2-2.4.0/bin:$PATH
+export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
 ```
 
 ## Next: Staging
