@@ -1,5 +1,7 @@
 # Tropomi2grid quick start
 
+* [Softdrive](#softdrive) <br>
+
 ## How does Grid work
 
 You interact with the Grid via the UI machine `ui.grid.sara.nl`. You describe each job in a `JDL` (Job Description Language) file where you list which program should be executed and what are the worker node requirements. From the UI, you submit jobs to multiple clusters with `glite-*` commands. The resource broker, called `WMS` (short for Workload Management System), accepts your jobs, assigns them to the most appropriate `CE` (Computing Element), records the jobs statuses and retrieves the output.
@@ -169,12 +171,14 @@ CPUNumber = 3;
 glite-wms-job-list-match -a <your_jdl>
 ```
 
+## <a name="softdrive"></a>Softdrive 
+
 ## Softdrive
 
 * Login to the Softdrive UI with the tropomi account `s5p`:
 
 ```sh
-ssh hhu@softdrive.grid.sara.nl
+ssh s5p@softdrive.grid.sara.nl
 ```
 
 * Install `gcc-4.8.5` `netcdf-4.3.3.1` `netcdf-fortran-4.4.2` to your cvmfs user path:
