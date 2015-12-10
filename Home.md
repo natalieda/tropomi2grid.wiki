@@ -183,12 +183,14 @@ glite-wms-job-list-match -a <your_jdl>
 ## <a name="downtime"></a>Downtime notifications
 
 * Ongoing maintenances
-You can lookup announcements for the current status of the Grid systems, including all ongoing downtimes and maintenances on the [SURFsara website](https://userinfo.surfsara.nl/) user info under:
+
+You can lookup announcements for the current status of the Grid systems on the [SURFsara website](https://userinfo.surfsara.nl/) user info browsing to:
 
     `Systems > System status > Grid: National e-Infrastructure Grid Maintenances`
 
 * Upcoming maintenances
-If you use want to receive notifications for upcoming downtimes and maintenances, you can create personal subscriptions to receive announcements tailored specifically for the Grid services and clusters relevant to `projects.nl/tropomi`. Create a subscription in the following link (from a browser that your Grid certificate is installed): https://operations-portal.egi.eu/dns/ using the following rule:
+
+If you use want to receive notifications for upcoming downtimes and maintenances, you can create personal subscriptions to receive announcements tailored specifically for the Grid services and clusters. Create a subscription in this link (from a browser that your Grid certificate is installed): https://operations-portal.egi.eu/dns/ using the following rule:
 
     Rule 	Region 	Site 	Node 	Service VO 	
     I WANT	NGI_NL	ALL	ALL	ALL	ALL
