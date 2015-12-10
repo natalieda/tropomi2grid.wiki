@@ -1,15 +1,24 @@
 # Tropomi2grid quick start
 
+## Index
+* [How does Grid work](#grid) <br>
+* [Preamble](#preamble) <br>
+* [Simple example](#example) <br>
+* [Grid Storage](#storage) <br>
+* [JDL requirements](#jdl) <br>
+* [Downtime notifications](#downtime) <br>
 * [Softdrive](#softdrive) <br>
+* PiCaS pilot jobs
+* Staging data
 
-## How does Grid work
+## <a name="grid"></a>How does Grid work 
 
 You interact with the Grid via the UI machine `ui.grid.sara.nl`. You describe each job in a `JDL` (Job Description Language) file where you list which program should be executed and what are the worker node requirements. From the UI, you submit jobs to multiple clusters with `glite-*` commands. The resource broker, called `WMS` (short for Workload Management System), accepts your jobs, assigns them to the most appropriate `CE` (Computing Element), records the jobs statuses and retrieves the output.
 
 * [Grid WMS animation](https://mooc-inst.gridmooc-surfsara.vm.surfsara.nl/mooc/animations/wms.html)
 * [Grid job status animation](https://mooc-inst.gridmooc-surfsara.vm.surfsara.nl/mooc/animations/wms_with_status.html)
 
-## Preamble 
+## <a name="preamble"></a>Preamble
 
 In order to run your work on the Grid, you need:
 
@@ -17,7 +26,7 @@ In order to run your work on the Grid, you need:
 2. A UI account on `ui.grid.sara.nl`, so that you can interact with the Grid.
 3. A `projects.nl/tropomi` VO membership (Virtual Organisation), so that you can run your jobs on certain clusters.
 
-## Simple example
+## <a name="example"></a>Simple example
 
 Login to the UI:
 
@@ -80,7 +89,7 @@ glite-wms-job-status -i jobIds
 glite-wms-job-output --dir . -i jobIds
 ```
 
-## Grid Storage
+## <a name="storage"></a>Grid Storage
 
 The backend of Grid storage at SURFsara is `dcache`. The storage element located at SURFsara is accessible from any Grid cluster or UI for storing and retrieving large amounts of data. It consists of magnetic tape storage and hard disk storage and both are addressed by a common file system.
 
@@ -144,7 +153,7 @@ globus-url-copy -vb -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl
 
 > Run the Grid job again and fetch the output image from the Grid storage this time ...
 
-## JDL requirements
+## <a name="jdl"></a>JDL requirements
 
 * To exclude a specific site, add the following line in the `.jdl`:
 
@@ -171,9 +180,20 @@ CPUNumber = 3;
 glite-wms-job-list-match -a <your_jdl>
 ```
 
-## <a name="softdrive"></a>Softdrive 
+## <a name="downtime"></a>Downtime notifications
 
-## Softdrive
+* Ongoing maintenances
+You can lookup announcements for the current status of the Grid systems, including all ongoing downtimes and maintenances on the [SURFsara website](https://userinfo.surfsara.nl/) user info under:
+
+    `Systems > System status > Grid: National e-Infrastructure Grid Maintenances`
+
+* Upcoming maintenances
+If you use want to receive notifications for upcoming downtimes and maintenances, you can create personal subscriptions to receive announcements tailored specifically for the Grid services and clusters relevant to `projects.nl/tropomi`. Create a subscription in the following link (from a browser that your Grid certificate is installed): https://operations-portal.egi.eu/dns/ using the following rule:
+
+    Rule 	Region 	Site 	Node 	Service VO 	
+    I WANT	NGI_NL	ALL	ALL	ALL	ALL
+    
+## <a name="softdrive"></a>Softdrive 
 
 * Login to the Softdrive UI with the tropomi account `s5p`:
 
@@ -222,7 +242,7 @@ export PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/bin:/cvmfs/softdrive.nl/s5p/anacon
 export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/lib64:/cvmfs/softdrive.nl/s5p/netcdf-4.3.3.1/lib/:/cvmfs/softdrive.nl/s5p/netcdf-fortran-4.4.2/lib/:/cvmfs/softdrive.nl/s5p/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
 ```
 
-## Next: Pilot jobs
+## Next: PiCaS pilot jobs
 
 ## Next: Staging
 
