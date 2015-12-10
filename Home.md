@@ -169,16 +169,58 @@ CPUNumber = 3;
 glite-wms-job-list-match -a <your_jdl>
 ```
 
-## Other
+## Softdrive
 
-* Python libraries:
+* Login to the Softdrive UI with the tropomi account `s5p`:
 
 ```sh
-export PATH=/cvmfs/softdrive.nl/anatolid/anaconda-2-2.4.0/bin:$PATH
-export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/anatolid/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
+ssh hhu@softdrive.grid.sara.nl
 ```
+
+* Install `gcc-4.8.5` `netcdf-4.3.3.1` `netcdf-fortran-4.4.2` to your cvmfs user path:
+
+```sh
+cp -r /cvmfs/softdrive.nl/lyklev/gcc-4.8.5/ /cvmfs/softdrive.nl/lyklev/netcdf-4.3.3.1/ /cvmfs/softdrive.nl/lyklev/netcdf-fortran-4.4.2/ /cvmfs/softdrive.nl/s5p/
+```
+
+* Install `anaconda-2-2.4.0`:
+
+  * Get the latest anaconda installer from https://www.continuum.io/downloads:
+
+```sh
+wget https://3230d63b5fc54e62148e-c95ac804525aac4b6dba79b00b39d1d3.ssl.cf1.rackcdn.com/Anaconda2-2.4.0-Linux-x86_64.sh
+```
+
+ * Install anaconda with PREFIX=/cvmfs/softdrive.nl/s5p/anaconda-2-2.4.0:
+
+```sh
+bash Anaconda2-2.4.0-Linux-x86_64.sh
+```
+
+ * Install `netcdf4-python`:
+
+```sh
+conda install netcdf4 h5py
+```
+
+* Trigger software publication after any change:
+
+```sh
+publish-my-softdrive
+```
+
+The software will become available on the UI and Grid worker nodes after ~ an hour. Check from ui.grid.sara.nl with `ls /cvmfs/softdrive.nl/s5p/`
+
+* Add the install location in the Grid job wrapper, Makefile, bash_profile:
+
+```sh 
+export PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/bin:/cvmfs/softdrive.nl/s5p/anaconda-2-2.4.0/bin:$PATH
+export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/lib64:/cvmfs/softdrive.nl/s5p/netcdf-4.3.3.1/lib/:/cvmfs/softdrive.nl/s5p/netcdf-fortran-4.4.2/lib/:/cvmfs/softdrive.nl/s5p/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
+```
+
+## Next: Pilot jobs
 
 ## Next: Staging
 
-## Next: Pilot jobs
+
 
