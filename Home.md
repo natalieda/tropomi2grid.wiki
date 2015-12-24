@@ -8,7 +8,7 @@
 * [JDL requirements](#jdl) <br>
 * [Downtime notifications](#downtime) <br>
 * [Softdrive](#softdrive) <br>
-* [PiCaS pilot jobs](#picas) <br>
+* [PiCaS pilot jobs](#picas) <br> 
 * Staging data
 
 ## <a name="grid"></a>How does Grid work 
@@ -247,13 +247,140 @@ export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/lib64:/cvmfs/softdrive.
 
 ## <a name="picas"></a>PiCaS pilot jobs
 
-An application called "fractals" needs to be executed in parallel a certain amount of times on the Grid. 
+### Application Design
+
+Let's say that the application "fractals" needs to be executed in parallel for a certain amount of times on the Grid. The pipeline of the job is as follows:
+
+* We have a number of tasks (fractals application) to be processed on the Grid Worker Nodes.
+* Each task requires a set of parameters to run. The parameters of each task construct an individual piece of work, called token. NB: the token is just a description not the task itself.
+* This approach launches a number of Grid jobs called pilot jobs, smaller than the number of tasks. The pilot jobs run in parallel.
+* Each pilot job is like a normal job, but instead of executing the task directly it asks for the next task from a central repository once it is running on a worker node. A task corresponds to one token. NB: only one client can work on any token at any one time.
+* A pilot job terminates when no more tokens are available.
+
+This approach is based on a wrapper script for the arrangement of subsequent Fractals runs (tasks) on the grid, making use of the PiCaS job management system. The procedure consists of the following 2 steps:
+
+1. Tokens - PiCaS pool server: we upload the parameters as tokens to the central repository (PiCaS token pool).
+2. Application - Run Pilot Jobs: we submit pilot jobs to the Grid Worker Nodes. When a pilot job starts:
+ * Makes a connection to the PiCaS server and gets the next available token.
+ * Runs a wrapper script to execute a task with the parameters fetched from the token. 
+ * Attaches the log files to the corresponding token when the task is done.
+ * Asks for the next available token or dies if there is no other token left.
+
+### Run the PiCaS example
+
+#### Prerequisites
+
+To be able to run the Fractals example, you must have:
+* An account on the UI (ui.grid.sara.nl)  
+* A Grid certificate
+* A VO membership for /projects.nl/tropomi 
+* An account on PiCaS 
+
+#### Preparation
 
 * Login to the ui and get the complete example:
  
 ```sh
 cp -r /tmp/tropomi/fractals_picas/ .
 ```
+
+* List the contents of fractals_picas/ directory.
+
+```sh 
+cd fractals_picas/
+ls -l
+```
+
+> readme.md  
+Tokens/  
+Application/
+
+Detailed information regarding the operations performed in each of the scripts below is embedded to the comments inside each of the scripts individually. 
+
+### 1. Tokens - PiCaS pool server
+
+* Move to the Tokens directory':
+
+```sh
+cd Tokens
+```
+
+* List the files in Tokens directory:
+
+```sh
+ls -l
+```
+
+> createTokens.py    
+createViews.py  
+picas/ #picas client repository  
+couchdb/ #python library for couchdb - current v0.9  
+datasets/ #includes a file with the input arguments  
+
+* Upload the Tokens:
+ 
+```sh
+python createTokens.py $PICAS_DB $PICAS_USR $PICAS_USR_PWD
+```
+
+* Create the Views (pools):
+
+```sh    
+python createViews.py $PICAS_DB $PICAS_USR $PICAS_USR_PWD
+```
+
+### 2. Application - Run Pilot Jobs
+
+* Move to the Application directory':
+
+```sh 
+cd Application/
+```
+
+* List the files in Application directory:
+
+```sh
+ls -l
+```
+
+> fractals.jdl  
+sandbox/
+
+```sh
+ls -l sandbox/
+```
+
+> picas.tar #picas client repository  
+couchdb.tar #python library for couchdb - current v0.9  
+scripts.tar #includes all the Spectroscopy specific scripts  
+startpilot.sh  
+pilot.py  
+wrapper.sh  
+
+* Submit the pilot jobs:
+
+a) Execution on ui.grid.sara.nl for debugging (or other machine with python >=2.6):
+
+```sh
+cd sandbox/
+. startpilot.sh $PICAS_DB $PICAS_USR $PICAS_USR_PWD &
+```
+
+b) Execution on GRID:
+
+* Create a proxy:
+
+```sh 
+startGridSession projects.nl:/projects.nl/tropomi
+```
+* Modify fractals.jdl by replacing [$PICAS_DB] [$PICAS_USR] [$PICAS_USR_PWD] with your credentials (hard-coded).
+
+* Submit the jobs to the Grid
+
+```sh 
+ $ glite-wms-job-submit -d $USER -o jobIDs fractals.jdl
+```
+
 
 ## Next: Staging
 
