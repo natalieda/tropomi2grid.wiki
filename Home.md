@@ -281,18 +281,17 @@ To be able to run the Fractals example, you must have:
 * Login to the ui and get the complete example:
  
 ```sh
-cp -r /tmp/tropomi/fractals_picas/ .
+cp -r /tmp/tropomi/pilot_picas_fractals/ .
 ```
 
-* List the contents of fractals_picas/ directory.
+* List the contents of pilot_picas_fractals/ directory.
 
 ```sh 
-cd fractals_picas/
+cd pilot_picas_fractals/
 ls -l
 ```
 
-> readme.md  
-Tokens/  
+> Tokens/  
 Application/
 
 Detailed information regarding the operations performed in each of the scripts below is embedded to the comments inside each of the scripts individually. 
@@ -311,17 +310,29 @@ cd Tokens
 ls -l
 ```
 
-> createTokens.py    
+> createTokens  
+createTokens.py    
 createViews.py  
 picas/ #picas client repository  
 couchdb/ #python library for couchdb - current v0.9  
-datasets/ #includes a file with the input arguments  
+
+This example includes a bash script (createTokens) that generates a sensible parameter file, with each line representing a set of parameters that the fractals program can be called with. Without arguments it creates a fairly sensible set of 24 lines of parameters.  
+
+* Run the createTokens script and inspect the file it creates:
+
+```sh
+./createTokens 
+# /tmp/tmp.fZ33Kd8wXK
+# cat /tmp/tmp.fZ33Kd8wXK
+```
 
 * Upload the Tokens:
  
 ```sh
-python createTokens.py $PICAS_DB $PICAS_USR $PICAS_USR_PWD
+python createTokens.py /tmp/tmp.fZ33Kd8wXK $PICAS_DB $PICAS_USR $PICAS_USR_PWD  # replace with your /tmp/tmp.XXX file, picas database name, picas username and picas password
 ```
+Check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils/  
+The tokens must have been uploaded there.
 
 * Create the Views (pools):
 
@@ -329,9 +340,12 @@ python createTokens.py $PICAS_DB $PICAS_USR $PICAS_USR_PWD
 python createViews.py $PICAS_DB $PICAS_USR $PICAS_USR_PWD
 ```
 
+Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils/  
+The views are now loaded. Unfold the "View -> All documents" on the top right. Browse it each view (Monitor: done, error, locked, overview_total, todo). Inspect the javascript code.
+
 ### 2. Application - Run Pilot Jobs
 
-* Move to the Application directory':
+* Move to the Application directory:
 
 ```sh 
 cd Application/
@@ -350,12 +364,13 @@ sandbox/
 ls -l sandbox/
 ```
 
-> picas.tar #picas client repository  
-couchdb.tar #python library for couchdb - current v0.9  
-scripts.tar #includes all the Spectroscopy specific scripts  
-startpilot.sh  
-pilot.py  
-wrapper.sh  
+> couchdb.tar  # couchdb client  
+fractals  # fractals executable  
+fractals.c  # fractals source  
+picas.tar  # picas client  
+startpilot.sh  # sets the environment for picas and starts the pilot job  
+pilot.py  # the pilot job iterator. initiates the master script that runs the application  
+master.sh  # starts the application  
 
 * Submit the pilot jobs:
 
@@ -363,8 +378,12 @@ a) Execution on ui.grid.sara.nl for debugging (or other machine with python >=2.
 
 ```sh
 cd sandbox/
-. startpilot.sh $PICAS_DB $PICAS_USR $PICAS_USR_PWD &
+. startpilot.sh $PICAS_DB $PICAS_USR $PICAS_USR_PWD 
 ```
+
+Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils/  
+Select the "overview_total" view and refresh.   
+The first token must be locked. While the UI is processing some tokens, start the pilot jobs on the Grid with a new terminal in order to process the rest of the tokens (in parallel). See next section.
 
 b) Execution on GRID:
 
@@ -373,14 +392,29 @@ b) Execution on GRID:
 ```sh 
 startGridSession projects.nl:/projects.nl/tropomi
 ```
-* Modify fractals.jdl by replacing [$PICAS_DB] [$PICAS_USR] [$PICAS_USR_PWD] with your credentials (hard-coded).
-
-* Submit the jobs to the Grid
+* Modify fractals.jdl by replacing [$PICAS_DB] [$PICAS_USR] [$PICAS_USR_PWD] with your credentials (hard-coded):
 
 ```sh 
- $ glite-wms-job-submit -d $USER -o jobIDs fractals.jdl
+cd Application/
+# vim fractals.jdl
 ```
 
+* Submit the pilot jobs to the Grid
+
+```sh 
+glite-wms-job-submit -d $USER -o jobIDs fractals.jdl
+```
+
+This is a Parametric grid job that creates five child jobs (see jdl file, line Parameters=5;). The five child jobs will run in parallel the same pilot job. Each pilot job will start fetching tokens in iteration until it reaches the queue walltime limit or the tokens finish.
+
+This example stores the output images on the Grid storage here:
+
+```sh
+uberftp -ls gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/
+```
+
+The pilot jobs recursively generate an image based on parameters received from PiCas.  
+Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils and browse through the different Picas views.
 
 ## Next: Staging
 
