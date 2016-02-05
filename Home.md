@@ -345,6 +345,12 @@ The views are now loaded. Unfold the "View -> All documents" on the top right. B
 
 ### 2. Application - Run Pilot Jobs
 
+* Create a proxy:
+
+```sh 
+startGridSession projects.nl:/projects.nl/tropomi
+```
+
 * Move to the Application directory:
 
 ```sh 
@@ -387,11 +393,6 @@ The first token must be locked. While the UI is processing some tokens, start th
 
 b) Execution on GRID:
 
-* Create a proxy:
-
-```sh 
-startGridSession projects.nl:/projects.nl/tropomi
-```
 * Modify fractals.jdl by replacing [$PICAS_DB] [$PICAS_USR] [$PICAS_USR_PWD] with your credentials (hard-coded):
 
 ```sh 
