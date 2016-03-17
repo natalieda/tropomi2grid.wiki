@@ -156,6 +156,7 @@ globus-url-copy -vb -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl
 ```sh
 # gfal storage client allows remote rename
 gfal-rename gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/filename  gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/fileNEWname 
+```
 
 > Run the Grid job again and fetch the output image from the Grid storage this time ...
 
