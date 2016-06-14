@@ -9,6 +9,7 @@
 * [Downtime notifications](#downtime) <br>
 * [Softdrive](#softdrive) <br>
 * [PiCaS pilot jobs](#picas) <br> 
+* [Grid toolkit installation](#toolkit) <br>
 * Staging data
 
 ## <a name="grid"></a>How does Grid work 
@@ -423,6 +424,84 @@ uberftp -ls gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.n
 
 The pilot jobs recursively generate an image based on parameters received from PiCas.  
 Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils and browse through the different Picas views.
+
+
+## <a name="toolkit"></a>Grid toolkit installation
+
+This section describes how to install gridFTP without root permissions on a Debian based machine. It installs the `srm` and `globus-url-copy` clients to interact with the Grid storage directly from your local machine.
+
+> Prerequisite: 
+java
+
+### Installation 
+
+* Copy your `~/.globus` (Grid certificates) directory from the UI to your machine. 
+* Login to your machine and check that the permissions in your `~/.globus` directory are correct:
+
+```sh
+-rw-r--r-- usercert.pem
+-r-------- userkey.pem
+```
+
+* Download the tarball “projectsnl_grid_clients.tar.gz”:
+
+```sh
+wget beehub.nl/egi-mooc/public/projectsnl_grid_clients.tar.gz
+```
+
+* Untar the package: 
+
+```sh
+tar -xvzf projectsnl_grid_clients.tar.gz
+```
+
+* Source the "init_java6.sh": 
+
+```sh
+. projectsnl_grid/init_java6.sh
+```
+
+* Update the certificates
+
+```sh
+cd projectsnl_grid
+. update_certificates_eugridpma.sh
+```
+
+* Set the proxy environment variable to custom location e.g. in your bashrc. The default is /tmp on the UI.
+
+```sh
+export X509_USER_PROXY=/tmp/x509up_uXXX  #replace XXX with your proxy ID, check your ID in /tmp of UI
+```
+
+* Install globus-url-copy
+
+```sh
+wget -O globus_tookit.tar.gz  http://toolkit.globus.org/ftppub/gt6/installers/linux/globus_toolkit-6.0.1452806916-x86_64-unknown-linux-gnu-Build-164.tar.gz
+tar --strip-components=1 -xvf globus_tookit.tar.gz
+export PATH=$(pwd)/globus/bin:$PATH
+```
+
+### Usage
+
+* Create a proxy
+
+```sh
+voms-proxy-init --voms  projects.nl:/projects.nl/tropomi --valid 168:00
+```
+
+* List the files in a directory
+
+```sh
+globus-url-copy -list gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/
+```
+
+* Transfer files
+
+```sh
+globus-url-copy -vb gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/bootstrap2.log file:///${PWD}/testfile
+```
+
 
 ## Next: Staging
 
