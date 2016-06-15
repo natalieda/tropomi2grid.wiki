@@ -253,6 +253,14 @@ export PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/bin:/cvmfs/softdrive.nl/s5p/anacon
 export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/lib64:/cvmfs/softdrive.nl/s5p/netcdf-4.3.3.1/lib/:/cvmfs/softdrive.nl/s5p/netcdf-fortran-4.4.2/lib/:/cvmfs/softdrive.nl/s5p/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
 ```
 
+### Intel compiler
+
+* Set the environment on Softdrive as:
+
+```sh
+. /opt/intel/parallel_studio_xe_2015/bin/psxevars.sh intel64
+```
+
 ## <a name="picas"></a>PiCaS pilot jobs
 
 ### Application Design
