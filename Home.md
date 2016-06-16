@@ -182,6 +182,13 @@ SmpGranularity = 3;
 CPUNumber = 3;
 ```
 
+* Requirement for Nikhef high memory jobs:
+
+Request a node with at least 8GB available.
+
+```sh
+CERequirements = "other.GlueHostMainMemoryRAMSize >= 8192";
+```
 * Check which clusters match your jdl requirements:
 
 ```sh
