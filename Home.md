@@ -205,7 +205,7 @@ You can lookup announcements for the current status of the Grid systems on the [
 
 * Upcoming maintenances
 
-If you use want to receive notifications for upcoming downtimes and maintenances, you can create personal subscriptions to receive announcements tailored specifically for the Grid services and clusters. Create a subscription in this link (from a browser that your Grid certificate is installed): https://operations-portal.egi.eu/dns/ by using the following rule:
+If you use want to receive notifications for upcoming downtimes and maintenances, you can create personal subscriptions to receive announcements tailored specifically for the Grid services and clusters. Create a subscription in this link (from a browser that your Grid certificate is installed): https://operations-portal.egi.eu/downtimes/subscription by using the following rule:
 
 Rule | Region | Site | Node | Service | VO
 --- | --- | --- | --- | --- | --- 	
