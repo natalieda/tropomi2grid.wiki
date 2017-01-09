@@ -562,16 +562,15 @@ srm-release-files srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl
 
 ### Staging a list of files
 
-* Download the examples on the UI:
+* Copy the directory with the examples on the UI:
 
 ```sh
-wget https://github.com/natalieda/tropomi2grid/tree/master/staging.tar
+https://github.com/natalieda/tropomi2grid/tree/master/staging
 ```
 
 * Inspect the files:
 
 ```sh
-tar -vxf staging.tar
 cd staging
 ls -l
 #datasets/ pythonpath.py readme stage.py state.py
