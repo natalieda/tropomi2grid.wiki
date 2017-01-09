@@ -10,7 +10,7 @@
 * [Softdrive](#softdrive) <br>
 * [PiCaS pilot jobs](#picas) <br> 
 * [Grid toolkit installation](#toolkit) <br>
-* Staging data
+* [Staging data](#staging) <br>
 
 ## <a name="grid"></a>How does Grid work 
 
@@ -518,7 +518,93 @@ globus-url-copy -vb gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/pr
 ```
 
 
-## Next: Staging
+## <a name="staging"></a>Staging data
 
+The Grid storage at SURFsara (dCache) consists of magnetic tape storage and hard disk storage. Data stored on magnetic tape has to be copied to a hard drive before it can be used. This action is called `staging` or `bringing files online`.  
 
+The Grid storage files remain online as long as there is free space on the disk pools. When a pool group is full (maximum of assigned quota) and free space is needed, dCache will purge the least recently used cached files. The tape replica will remain on tape.  
+
+The amount of time that a file is requested to stay on disk is called `pin lifetime`. The file will not be purged until the pin lifetime has expired.  
+
+For running the staging commands, it is required to have valid proxy on the machine that you execute the commands from.
+
+### Staging a single file
+
+* Check the status of a file:
+
+```sh
+srmls -l srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar | grep locality
+#locality:ONLINE_AND_NEARLINE
+```
+
+> ONLINE: The file is only on disk  
+> NEARLINE: The file is only on tape  
+> ONLINE_AND_NEARLINE: The file is both on disk and on tape  
+
+* Submit a staging request for a single file:
+
+After submitting the staging command below, the prompt is waiting for the file to get online. Once the file gets online, a unique request id is returned.
+
+The pin lifetime is set in seconds, in this examples the requested pin time is a day (or 86400 sec).
+
+```sh
+srm-bring-online -lifetime=86400 srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar
+#srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar brought online, use request id 897617461 to release
+```
+
+* Unpin a file:
+
+After submitting the unpinning command below, the file will remain cached but purgeable until new requests will claim the available space.
+
+```sh
+srm-release-files srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar
+```
+
+### Staging a list of files
+
+* Download the examples on the UI:
+
+```sh
+wget https://github.com/natalieda/tropomi2grid/tree/master/staging.tar
+```
+
+* Inspect the files:
+
+```sh
+tar -vxf staging.tar
+cd staging
+ls -l
+#datasets/ pythonpath.py readme stage.py state.py
+```
+
+The 'datasets' directory contains an example set with the srm lists of the files that we want to stage. The file ‘pythonpath.py’ points to some necessary libraries (gfal) for the scripts to work. The file ‘stage.py’ is the program that makes a stage request and the file ‘stage.py’ is the program that verifies which files are already online.
+
+* Prepare list of files:
+
+Let’s say that you have a list of SURLs that you want to stage, stored in the 'datasets/example.txt' file. Convert the list of SURLs in the 'datasets/example.txt' file to the desired `/pnfs` format.
+
+```sh
+grep --only-matching '/pnfs/grid.sara.nl.*' datasets/example.txt > files
+```
+
+The file named 'files' that is created, will be the input for the staging scripts.
+
+* Test the status of the files:
+
+This script will display the status of each file listed in 'files'. 
+
+```sh
+python state.py
+#/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar ONLINE_AND_NEARLINE  
+#/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap2.tar ONLINE_AND_NEARLINE  
+#/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/test.tgz ONLINE_AND_NEARLINE  
+```
+
+* Bring the data online:
+
+This script stages a number of files from tape. The paths should be listed in the file called 'files'. You can change the pin lifetime in "srmv2_desiredpintime" attribute in seconds (stage.py line 35). In this example files will be pinned for a week (or 604800 sec).
+
+```sh
+python stage.py
+```
 
