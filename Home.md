@@ -9,7 +9,7 @@
 * [Downtime notifications](#downtime) <br>
 * [Softdrive](#softdrive) <br>
 * [PiCaS pilot jobs](#picas) <br> 
-* [Dedicated PiCaS instance](#tropomi-picas) <br>
+* [Dedicated Tropomi-PiCaS](#tropomi-picas) <br>
 * [Grid toolkit installation](#toolkit) <br>
 * [Staging data](#staging) <br>
 * [Gina reservation](#reservation) <br>
@@ -443,12 +443,12 @@ uberftp -ls gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.n
 The pilot jobs recursively generate an image based on parameters received from PiCas.  
 Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils and browse through the different Picas views.
 
-## <a name="tropomi-picas"></a>Dedicated PiCaS instance
+## <a name="tropomi-picas"></a>Dedicated Tropomi-PiCaS 
 
-* Login with the existing usernames to the dedicated PiCaS in this URL:   
+* Login with the existing username to the dedicated PiCaS instance in this URL:   
 https://picas-tropomi.grid.surfsara.nl:6984/_utils/index.html
 
-All the pilot job scripts should be updated with the new PiCaS url
+All the pilot job scripts should be updated with the correct URL above of the dedicated Tropomi-PiCaS.
 
 * Current databases:  
   * Production: `tropomi_input`, `tropomi_processing`
