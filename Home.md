@@ -11,6 +11,7 @@
 * [PiCaS pilot jobs](#picas) <br> 
 * [Grid toolkit installation](#toolkit) <br>
 * [Staging data](#staging) <br>
+* [Gina reservation](#reservation) <br>
 * [Miscellaneous](#miscellaneous) <br>
 
 ## <a name="grid"></a>How does Grid work 
@@ -606,6 +607,31 @@ This script stages a number of files from tape. The paths should be listed in th
 
 ```sh
 python stage.py
+```
+
+## <a name="reservation"></a>Gina reservation
+
+We reserved 12 nodes of newest type (Fujitsu RX2530 and Dell R630) that can be accessed via a TROPOMI dedicated queue. The reserved nodes specifications are: 24 cores per node, 100GB{Fujitsu} or 300GB{Dell} scratch per core, 8GB RAM per core.
+ 
+* Access the reservation:
+
+Add the following line in your JDL and comment out any other requirement related to the queue selection: 
+
+```sh
+Requirements = RegExp("tropomi",other.GlueCEUniqueID);
+```
+
+The dedicated queue wall-time is 96 hours.
+
+* Access to the regular Grid nodes:
+
+Next to the reservation, you can also submit jobs to the generic Grid cluster with the regular JDL requirements: 
+
+```sh
+#Requirements=(RegExp("gina.sara.nl:8443/cream-pbs-short", other.GlueCEUniqueID));
+#Requirements=(RegExp("gina.sara.nl:8443/cream-pbs-medium", other.GlueCEUniqueID));
+#Requirements=(RegExp("gina.sara.nl:8443/cream-pbs-long", other.GlueCEUniqueID));
+#Requirements=((RegExp("gina", other.GlueCEUniqueID))&&(other.GlueCEPolicyMaxWallClockTime >= 2160));  
 ```
 
 ## <a name="miscellaneous"></a>Miscellaneous
