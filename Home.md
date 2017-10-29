@@ -268,7 +268,7 @@ export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/lib64:/cvmfs/softdrive.
 * Set the environment on Softdrive as:
 
 ```sh
-. /opt/intel/parallel_studio_xe_2015/bin/psxevars.sh intel64
+. /opt/intel/parallel_studio_xe_2017/psxevars.sh intel64
 ```
 
 ## <a name="picas"></a>PiCaS pilot jobs
