@@ -680,3 +680,11 @@ In order to save the job URL when a token is locked follow these steps:
 * Save the script and tar picas library again to ship it in your sandbox
 
 Note: if the token gets fetched from a non Grid job (e.g. trui), then the value of 'wms_jobid' will be set to 'null' once the token gets locked. Otherwise, the value is replaced with the Grid job URL.
+
+### Proxy renewal on trui
+
+Trui has a mechanism for automatic proxy renewal. This mechanism depends on the validity time of the registered certificate(s). Any time that the certificate is renewed (and installed in .globus) the following command has to be executed from trui once in order to trigger the proxy renewal mechanism. 
+
+```sh
+myproxy-init -c 0 -d -n -t 168 -k proxy_renewable -L -x -Z "/DC=org/DC=terena/DC=tcs/C=NL/ST=Noord-Holland/L=Amsterdam/O=SURFsara B.V./CN=trui.grid.sara.nl"
+```
