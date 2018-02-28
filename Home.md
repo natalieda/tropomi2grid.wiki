@@ -473,10 +473,10 @@ java
 -r-------- userkey.pem
 ```
 
-* Download the tarball “projectsnl_grid_clients.tar.gz”:
+* Download the tarball “projectsnl_grid_clients.tar.gz” from your browser with this link:
 
 ```sh
-wget beehub.nl/egi-mooc/public/projectsnl_grid_clients.tar.gz
+https://surfdrive.surf.nl/files/index.php/s/5qQ1UOXYl3gsZpW/download
 ```
 
 * Untar the package: 
