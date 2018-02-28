@@ -473,10 +473,10 @@ java
 -r-------- userkey.pem
 ```
 
-* Download the tarball “projectsnl_grid_clients.tar.gz” from your browser with this link:
+* Download the tarball “projectsnl_grid_clients.tar.gz”:
 
 ```sh
-https://surfdrive.surf.nl/files/index.php/s/5qQ1UOXYl3gsZpW/download
+wget -O projectsnl_grid_clients.tar.gz https://surfdrive.surf.nl/files/index.php/s/5qQ1UOXYl3gsZpW/download
 ```
 
 * Untar the package: 
@@ -507,7 +507,7 @@ export X509_USER_PROXY=/tmp/x509up_uXXX  #replace XXX with your proxy ID, check 
 * Install globus-url-copy
 
 ```sh
-wget -O globus_tookit.tar.gz  http://toolkit.globus.org/ftppub/gt6/installers/linux/globus_toolkit-6.0.1452806916-x86_64-unknown-linux-gnu-Build-164.tar.gz
+wget -O globus_tookit.tar.gz downloads.globus.org/toolkit/gt6/stable/installers/linux/globus_toolkit-6.0.1502136246-x86_64-unknown-linux-gnu-Build-14.tar.gz
 tar --strip-components=1 -xvf globus_tookit.tar.gz
 export PATH=$(pwd)/globus/bin:$PATH
 ```
