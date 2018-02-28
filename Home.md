@@ -504,6 +504,12 @@ cd projectsnl_grid
 export X509_USER_PROXY=/tmp/x509up_uXXX  #replace XXX with your proxy ID, check your ID in /tmp of UI
 ```
 
+* Set the expected ports range for the storage clients:
+
+```sh
+export GLOBUS_TCP_PORT_RANGE=20000,25000
+```
+
 * Install globus-url-copy
 
 ```sh
