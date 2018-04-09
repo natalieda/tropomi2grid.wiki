@@ -569,7 +569,7 @@ After submitting the staging command below, the prompt is waiting for the file t
 The pin lifetime is set in seconds, in this examples the requested pin time is a day (or 86400 sec).
 
 ```sh
-srm-bring-online -lifetime=86400 srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar
+srm-bring-online -request_lifetime=86400 srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar
 #srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar brought online, use request id 897617461 to release
 ```
 
@@ -583,49 +583,45 @@ srm-release-files srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl
 
 ### Staging a list of files
 
-* Copy the directory with the examples on the UI:
+Here is an example to stage a list of files. Let's say that you want to stage all the `.tgz` files in a certain dCache directory like `/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/`. We will use the command `srm-bring-online`. However, when you run this command the prompt will hang until the file is actually staged. So you can start first a `screen` shell to make sure your copying process continues when you accidentally lose connection to the server.
+
+* Start screen on the `trui`:
 
 ```sh
-https://github.com/natalieda/tropomi2grid/tree/master/staging
+screen
 ```
 
-* Inspect the files:
+* Create the file list and note that you need to use a SURL for your filepaths:
 
 ```sh
-cd staging
-ls -l
-#datasets/ pythonpath.py readme stage.py state.py
+FILES=`srmls srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/ | egrep 'tgz' | awk '{print "srm://srm.grid.sara.nl:8443"$2}'`
+``` 
+
+* Check if the list looks OK. All filenames should be split with spaces in one line:
+
+```sh
+echo $FILES
+#srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/openstack_test_dataset.tgz srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/output_dcache_token_2.tgz srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/output_dcache_token_3.tgz srm://srm.grid.sara.nl:8443/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/output_dcache_token_1.tgz
 ```
 
-The 'datasets' directory contains an example set with the srm lists of the files that we want to stage. The file ‘pythonpath.py’ points to some necessary libraries (gfal) for the scripts to work. The file ‘stage.py’ is the program that makes a stage request and the file ‘stage.py’ is the program that verifies which files are already online.
-
-* Prepare list of files:
-
-Let’s say that you have a list of SURLs that you want to stage, stored in the 'datasets/example.txt' file. Convert the list of SURLs in the 'datasets/example.txt' file to the desired `/pnfs` format.
+* Check the status of the files to see how many are online (Disk) and how many are nearline (Tape):
 
 ```sh
-grep --only-matching '/pnfs/grid.sara.nl.*' datasets/example.txt > files
+srmls -l $FILES | grep locality | awk '/ONLINE/{i++};/:NEARLINE/{j++}; END{print "Disk:", i, ", Tape:",  j}'
+#Disk:  , Tape: 4
 ```
 
-The file named 'files' that is created, will be the input for the staging scripts.
-
-* Test the status of the files:
-
-This script will display the status of each file listed in 'files'. 
+* Submit the stage command to request staging the bulk of files. You can store the output in a file `stage.log` to save the request IDs. The pin lifetime here is set to 1 week, but note that this counts from the moment you submit the request independent to the actual time that the files are on disk: 
 
 ```sh
-python state.py
-#/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap.tar ONLINE_AND_NEARLINE  
-#/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/zap2.tar ONLINE_AND_NEARLINE  
-#/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/test.tgz ONLINE_AND_NEARLINE  
+srm-bring-online $FILES -request_lifetime=604800 > stage.log
+# prompt will hang until operation is complete for all the files
 ```
 
-* Bring the data online:
-
-This script stages a number of files from tape. The paths should be listed in the file called 'files'. You can change the pin lifetime in "srmv2_desiredpintime" attribute in seconds (stage.py line 35). In this example files will be pinned for a week (or 604800 sec).
+* Once processing of the requested files is done, you can release the bulk of files so that the pin is removed and the staging read-pool is free for other data:
 
 ```sh
-python stage.py
+srm-release-files $FILES
 ```
 
 ## <a name="reservation"></a>Gina reservation
