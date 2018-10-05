@@ -688,5 +688,5 @@ Note: if the token gets fetched from a non Grid job (e.g. trui), then the value 
 Trui has a mechanism for automatic proxy renewal. This mechanism depends on the validity time of the registered certificate(s). Any time that the certificate is renewed (and installed in .globus) the following command has to be executed from trui once in order to trigger the proxy renewal mechanism. 
 
 ```sh
-create_proxy
+start_proxy_renewal
 ```
