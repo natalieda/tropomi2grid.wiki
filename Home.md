@@ -690,3 +690,11 @@ Trui has a mechanism for automatic proxy renewal. This mechanism depends on the 
 ```sh
 start_proxy_renewal
 ```
+
+### Grid storage graphs
+
+* dCache status: http://web.grid.sara.nl/fes.php 
+* dCache VO activity: http://web.grid.sara.nl/dcache.php (browse to overige->tropomi)
+
+
+
