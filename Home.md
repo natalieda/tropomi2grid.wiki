@@ -696,5 +696,16 @@ start_proxy_renewal
 * dCache status: http://web.grid.sara.nl/fes.php 
 * dCache VO activity: http://web.grid.sara.nl/dcache.php (browse to overige->tropomi)
 
+### Reprocessing workflow
+
+Reprocessing analysis and L1b data replacement will be based on Dataset/year basis which is in total approx. 150TiB and 50K files. To enable this data/processing workflow a) we will increase the readtapepools to 150TiB to allow staging and reprocessing of the whole Dataset/year and b) double the tape allocation to 300TiB to enable the replacement of the L1B data. During the data replacement phase, we will stop the continuous daily processing and resume it after the new data is retrieved. The steps we agreed for each data replacement cycle are the following:
+
+1) Turn off the continuous daily processing, not to interfere with data replacement process.
+2) Start the download of the the new L1b Dataset/year and upload to the Grid storage via the 'trui' control center.
+3) Once all new L1b Dataset/year is uploaded to the Grid storage and *before your start with the staging & re-processing analysis*, inform us via email (send to: Natalie, Coen and helpdesk in the cc). This step is very important because we will cleanup your writetapepool (to be ready for resuming the continuous daily processing) and make any necessary preparations from our side to optimise your big staging bulk. 
+4) Stage the whole new Dataset/year (150TiB) and pin it for a year. All data will be written to the writetapepool (disk). 
+5) Once the whole Dataset/year (150TiB) is online, start your re-processing or testing workflows.
+6) In parallel with 5), turn on the continuous daily processing. 
+7) Before the next data replacement cycle, unpin the previous Dataset/year. 
 
 
