@@ -171,10 +171,10 @@ To copy data from a [source] directory to a [target] directory that are both loc
 ```sh
 # first create the [target] directory on the Grid storage, e.g. ecmwf
 # start a screen session and copy the files with:
-globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/[source]/ gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/[target]/
+globus-url-copy -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/[source]/ gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/[target]/
 ```
 
-This will copy the content of [source] to the [target] directory.  
+This will copy the content of [source] to the [target] directory.  Use `-vb` flag to display verbose information for the transferred files. 
 **NB:** you must include the trailing slash after the [source] and [target] directories!
 
 Example:
@@ -182,7 +182,7 @@ Example:
 ```sh
 uberftp -mkdir gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/ecmwf/analysis_1
 screen
-globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input/ecmwf/  gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/ecmwf/
+globus-url-copy -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input/ecmwf/analysis_1/ gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/ecmwf/analysis_1/
 ```
 
 ## <a name="jdl"></a>JDL requirements
