@@ -148,6 +148,8 @@ globus-url-copy -vb gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/pr
 globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/testdir/ file:///${PWD}/testdir/ # transfer a directory from the Grid Storage to the UI or worker node
 ```
 
+> Run the Grid job again and fetch the output image from the Grid storage this time ...
+
 * Recursive upload
 
 ```sh
@@ -162,7 +164,26 @@ globus-url-copy -vb -cd -r file:///${PWD}/testdir/ gsiftp://gridftp.grid.sara.nl
 gfal-rename gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/filename  gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/fileNEWname 
 ```
 
-> Run the Grid job again and fetch the output image from the Grid storage this time ...
+* Third party transfers
+
+To copy data from a [source] directory to a [target] directory that are both located on the Grid storage (dCache) we use `third party` transfers. This method allows to copy files directly between two dCache endpoints without downloading it to an intermediate machine: 
+
+```sh
+# first create the [target] directory on the Grid storage, e.g. ecmwf
+# start a screen session and copy the files with:
+globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/[source]/ gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/[target]/
+```
+
+This will copy the content of [source] to the [target] directory.  
+**NB:** you must include the trailing slash after the [source] and [target] directories!
+
+Example:
+
+```sh
+uberftp -mkdir gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/ecmwf/analysis_1
+screen
+globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input/ecmwf/  gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/ecmwf/
+```
 
 ## <a name="jdl"></a>JDL requirements
 
