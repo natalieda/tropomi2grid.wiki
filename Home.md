@@ -580,9 +580,9 @@ The preferred method for bulk staging is the `gfal2` practice below.
 
 The `gfal2` API provides a set of functions to support staging operations. Given an srm list of files, necessary scripts (based on `gfal2`) are: 
 
-* `state.py`: display the locality/state of the files 
-* `stage.py`: stage (bring online) the files and return a token
-* `release.py`: release the files based on the token
+* [state.py](https://github.com/natalieda/tropomi2grid/blob/master/staging/state.py): display the locality/state of the files 
+* [stage.py](https://github.com/natalieda/tropomi2grid/blob/master/staging/stage.py): stage (bring online) the files and return a token
+* [release.py](https://github.com/natalieda/tropomi2grid/blob/master/staging/release.py): release the files based on the token
 
 Here is an example:
 
