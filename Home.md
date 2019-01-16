@@ -578,6 +578,73 @@ The preferred method for bulk staging is the `gfal2` practice below.
 
 ## `gfal2` practice
 
+The `gfal2` API provides a set of functions to support staging operations. Given an srm list of files, necessary scripts (based on `gfal2`) are: 
+
+* `state.py`: display the locality/state of the files 
+* `stage.py`: stage (bring online) the files and return a token
+* `release.py`: release the files based on the token
+
+Open the scripts and read the usage instructions. Here is an example:
+
+* Create a file that includes a list with SURLS (`srm://srm.grid.sara.nl/..`) of the files you want to stage from tape, e.g. the file called `mysurls` inside the folder `datasets`:
+
+```sh
+cat datasets/mysurls
+#srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file1 
+#srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file2 
+#srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file3 
+
+### State operations
+
+* Check the state of the files with:
+
+```sh
+python state.py --file [datasets/mysurls]
+#srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file1 ONLINE_AND_NEARLINE
+#srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file2 NEARLINE
+#srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file3 NEARLINE
+```
+
+NB: If your surls filelist is too long it is better to redirect the output of this command in a file.
+
+* Display the total number of files on tape and/or disk:
+
+```sh
+python state.py --file [datasets/mysurls] | awk '{print $2}' | sort | uniq --count
+#1 ONLINE_AND_NEARLINE
+#2 NEARLINE
+```
+
+* If your surls filelist is too long, please use the token returned by the `stage.py` to retrieve the state of your files. It improves performance significantly! Given a token id [5d43ee2e:-1992583391] the equivalent commands would be:
+
+```sh
+python state.py --file [datasets/mysurls] --token [5d43ee2e:-1992583391]
+python state.py --file [datasets/mysurls] --token [5d43ee2e:-1992583391] | awk '{print $2}' | sort | uniq --count
+```
+
+### Stage operations
+
+* Submit a staging request for your surls filelist. The command returns a token that you can use to checke the state of the files: 
+
+```sh
+python stage.py --file [datasets/mysurls]
+#Got token 5d43ee2e:-1992583391 
+``` 
+NB: You can store the output in a file stage.log to save the token IDs of your stage requests. 
+
+NB: When all files in your surls filelist are ONLINE, the `stage.py` script will return a message and not a token.  
+
+NB: **The token always corresponds to the given surls filelist.** You need to use the exact same surls filelist in your state/release commands. If you change a file in your surls filelist and use the old token, you will get an error.
+
+### Unpinning operations
+
+*  Release the pin of your bulk of files with:
+
+```sh
+python release.py --file [datasets/mysurls] --token [5d43ee2e:-1992583391]
+``` 
+
+NB: If your surls filelist is too long it is better to redirect the output of this command in a file.
 
 
 ## <a name="reservation"></a>Gina reservation
