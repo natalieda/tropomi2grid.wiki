@@ -593,6 +593,7 @@ cat datasets/mysurls
 #srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file1 
 #srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file2 
 #srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file3 
+```
 
 ### State operations
 
@@ -604,6 +605,10 @@ python state.py --file [datasets/mysurls]
 #srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file2 NEARLINE
 #srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file3 NEARLINE
 ```
+
+> ONLINE: The file is only on disk  
+> NEARLINE: The file is only on tape  
+> ONLINE_AND_NEARLINE: The file is both on disk and on tape  
 
 NB: If your surls filelist is too long it is better to redirect the output of this command in a file.
 
@@ -624,17 +629,25 @@ python state.py --file [datasets/mysurls] --token [5d43ee2e:-1992583391] | awk '
 
 ### Stage operations
 
-* Submit a staging request for your surls filelist. The command returns a token that you can use to checke the state of the files: 
+* Submit a staging request for your surls filelist. The command returns a token that you can use to check the state of the files: 
 
 ```sh
 python stage.py --file [datasets/mysurls]
 #Got token 5d43ee2e:-1992583391 
 ``` 
+
 NB: You can store the output in a file stage.log to save the token IDs of your stage requests. 
 
 NB: When all files in your surls filelist are ONLINE, the `stage.py` script will return a message and not a token.  
 
 NB: **The token always corresponds to the given surls filelist.** You need to use the exact same surls filelist in your state/release commands. If you change a file in your surls filelist and use the old token, you will get an error.
+
+* The pin lifetime is set in seconds, in this example script the requested pin time is a week (or 604800 sec).  You can edit the desired pin time in line 55 inside `stage.py`:
+
+`(status, token) = context.bring_online(surls, 604800, 86400, True)` => the pin time is the 2nd argument of bring_online function
+
+NB: The pin lifetime counts from the moment you submit the request independent to the actual time that the files are on disk.
+
 
 ### Unpinning operations
 
@@ -643,6 +656,8 @@ NB: **The token always corresponds to the given surls filelist.** You need to us
 ```sh
 python release.py --file [datasets/mysurls] --token [5d43ee2e:-1992583391]
 ``` 
+
+After submitting the unpinning command above, the files will remain cached but purgeable until new requests will claim the available space.
 
 NB: If your surls filelist is too long it is better to redirect the output of this command in a file.
 
