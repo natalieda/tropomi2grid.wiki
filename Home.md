@@ -584,7 +584,11 @@ The `gfal2` API provides a set of functions to support staging operations. Given
 * `stage.py`: stage (bring online) the files and return a token
 * `release.py`: release the files based on the token
 
-Open the scripts and read the usage instructions. Here is an example:
+Here is an example:
+
+### Preparation
+
+* Download the scripts on `trui` and inspect the usage instructions inside each of `state.py`, `stage.py`, `release.py`. 
 
 * Create a file that includes a list with SURLS (`srm://srm.grid.sara.nl/..`) of the files you want to stage from tape, e.g. the file called `mysurls` inside the folder `datasets`:
 
@@ -620,7 +624,7 @@ python state.py --file [datasets/mysurls] | awk '{print $2}' | sort | uniq --cou
 #2 NEARLINE
 ```
 
-* If your surls filelist is too long, please use the token returned by the `stage.py` to retrieve the state of your files. It improves performance significantly! Given a token id [5d43ee2e:-1992583391] the equivalent commands would be:
+* If your surls filelist is too long, please use the token returned by the `stage.py` (see section below) to retrieve the state of your files. It improves performance significantly! Given a token id [5d43ee2e:-1992583391] the equivalent commands would be:
 
 ```sh
 python state.py --file [datasets/mysurls] --token [5d43ee2e:-1992583391]
@@ -636,11 +640,11 @@ python stage.py --file [datasets/mysurls]
 #Got token 5d43ee2e:-1992583391 
 ``` 
 
-NB: You can store the output in a file stage.log to save the token IDs of your stage requests. 
+NB: You can store the output in a file stage.log to make sure that you keep safe the token IDs of your stage requests. This is required to unpin the files later on.
 
-NB: When all files in your surls filelist are ONLINE, the `stage.py` script will return a message and not a token.  
+NB: When all files in your surls filelist are already ONLINE, the `stage.py` script will return a message and not a token.  
 
-NB: **The token always corresponds to the given surls filelist.** You need to use the exact same surls filelist in your state/release commands. If you change a file in your surls filelist and use the old token, you will get an error.
+NB: **The token always corresponds to the given surls file.** You need to use the exact same surls file in your state/release commands. If you add/remove any file in your surls filelist and use the old token, you will get an error.
 
 * The pin lifetime is set in seconds, in this example script the requested pin time is a week (or 604800 sec).  You can edit the desired pin time in line 55 inside `stage.py`:
 
@@ -657,7 +661,7 @@ NB: The pin lifetime counts from the moment you submit the request independent t
 python release.py --file [datasets/mysurls] --token [5d43ee2e:-1992583391]
 ``` 
 
-After submitting the unpinning command above, the files will remain cached but purgeable until new requests will claim the available space.
+NB: After submitting the unpinning command above, the files will remain cached but purgeable until new requests will claim the available space.
 
 NB: If your surls filelist is too long it is better to redirect the output of this command in a file.
 
