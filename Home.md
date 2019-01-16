@@ -599,6 +599,13 @@ cat datasets/mysurls
 #srm://srm.grid.sara.nl/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/file3 
 ```
 
+* In case that you plan to stage a big bulk of data, split the filelist in chunks of 
+5000 files:
+
+```sh
+split -l 5000 --numeric-suffixes datasets/mysurls output_prefix
+```
+
 ### State operations
 
 * Check the state of the files with:
@@ -645,6 +652,8 @@ NB: You can store the output in a file stage.log to make sure that you keep safe
 NB: When all files in your surls filelist are already ONLINE, the `stage.py` script will return a message and not a token.  
 
 NB: **The token always corresponds to the given surls file.** You need to use the exact same surls file in your state/release commands. If you add/remove any file in your surls filelist and use the old token, you will get an error.
+
+NB: In case that you plan to stage a big bulk of data, then submit each chunk of 5000 files with 30 minutes interval time to prevent overloading the staging namespace server.
 
 * The pin lifetime is set in seconds, in this example script the requested pin time is a week (or 604800 sec).  You can edit the desired pin time in line 55 inside `stage.py`:
 
