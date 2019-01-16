@@ -640,7 +640,7 @@ python stage.py --file [datasets/mysurls]
 #Got token 5d43ee2e:-1992583391 
 ``` 
 
-NB: You can store the output in a file stage.log to make sure that you keep safe the token IDs of your stage requests. This is required to state/unpin the files later on.
+NB: You can store the output in a file stage.log to make sure that you keep safe the token IDs of your stage requests. This is required to state/release the files later on.
 
 NB: When all files in your surls filelist are already ONLINE, the `stage.py` script will return a message and not a token.  
 
