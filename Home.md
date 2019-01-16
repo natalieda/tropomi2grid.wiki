@@ -603,7 +603,7 @@ cat datasets/mysurls
 5000 files:
 
 ```sh
-split -l 5000 --numeric-suffixes datasets/mysurls output_prefix
+split -l 5000 --numeric-suffixes [datasets/mysurls] [output_prefix]
 ```
 
 ### State operations
