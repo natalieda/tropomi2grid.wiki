@@ -572,7 +572,7 @@ For running the staging commands, it is required to have valid proxy on the mach
 
 ## `srmbringonline` practice 
 
-The practice for staging files with `srmbringonline` have been archived in the page [staging with srm commands](https://github.com/natalieda/tropomi2grid/wiki/Staging-with-srm-commands). 
+The practice for staging files with `srmbringonline` has been archived in the page [staging with srm commands](https://github.com/natalieda/tropomi2grid/wiki/Staging-with-srm-commands). 
 
 The preferred method for bulk staging is the `gfal2` practice below.
 
@@ -580,7 +580,7 @@ The preferred method for bulk staging is the `gfal2` practice below.
 
 The `gfal2` API provides a set of functions to support staging operations. Given an srm list of files, necessary scripts (based on `gfal2`) are: 
 
-* [state.py](https://github.com/natalieda/tropomi2grid/blob/master/staging/state.py): display the locality/state of the files 
+* [state.py](https://github.com/natalieda/tropomi2grid/blob/master/staging/state.py): display the locality (state) of the files 
 * [stage.py](https://github.com/natalieda/tropomi2grid/blob/master/staging/stage.py): stage (bring online) the files and return a token
 * [release.py](https://github.com/natalieda/tropomi2grid/blob/master/staging/release.py): release the files based on the token
 
@@ -653,7 +653,7 @@ NB: When all files in your surls filelist are already ONLINE, the `stage.py` scr
 
 NB: **The token always corresponds to the given surls file.** You need to use the exact same surls file in your state/release commands. If you add/remove any file in your surls filelist and use the old token, you will get an error.
 
-NB: In case that you plan to stage a big bulk of data, then submit each chunk of 5000 files with 30 minutes interval time to prevent overloading the staging namespace server.
+NB: In case that you plan to stage a big bulk of data, then **submit each chunk of 5000 files with 30 minutes interval time** to prevent overloading the staging namespace server.
 
 * The pin lifetime is set in seconds, in this example script the requested pin time is a week (or 604800 sec).  You can edit the desired pin time in line 55 inside `stage.py`:
 
