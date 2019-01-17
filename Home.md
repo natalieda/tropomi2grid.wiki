@@ -17,7 +17,7 @@
 
 ## <a name="grid"></a>How does Grid work 
 
-You interact with the Grid via the UI machine `ui.grid.sara.nl`. You describe each job in a `JDL` (Job Description Language) file where you list which program should be executed and what are the worker node requirements. From the UI, you submit jobs to multiple clusters with `glite-*` commands. The resource broker, called `WMS` (short for Workload Management System), accepts your jobs, assigns them to the most appropriate `CE` (Computing Element), records the jobs statuses and retrieves the output.
+You interact with the Grid via the dedicated tropomi UI machine `trui.grid.surfsara.nl`. You describe each job in a `JDL` (Job Description Language) file where you list which program should be executed and what are the worker node requirements. From the UI, you submit jobs to multiple clusters with `glite-*` commands. The resource broker, called `WMS` (short for Workload Management System), accepts your jobs, assigns them to the most appropriate `CE` (Computing Element), records the jobs statuses and retrieves the output.
 
 * [Grid WMS animation](https://mooc-inst.gridmooc-surfsara.vm.surfsara.nl/mooc/animations/wms.html)
 * [Grid job status animation](https://mooc-inst.gridmooc-surfsara.vm.surfsara.nl/mooc/animations/wms_with_status.html)
@@ -27,7 +27,7 @@ You interact with the Grid via the UI machine `ui.grid.sara.nl`. You describe ea
 In order to run your work on the Grid, you need:
 
 1. A personal `Grid Certificate`, so that you will be identified on the various clusters. It is issued by a Certificate Authority (CA) and contains your name and your organisation.
-2. A UI account on `ui.grid.sara.nl`, so that you can interact with the Grid.
+2. A UI account on `trui.grid.surfsara.nl`, so that you can interact with the Grid.
 3. A `projects.nl/tropomi` VO membership (Virtual Organisation), so that you can run your jobs on certain clusters.
 
 ## <a name="example"></a>Simple example
@@ -35,7 +35,7 @@ In order to run your work on the Grid, you need:
 Login to the UI:
 
 ```sh
-ssh hhu@ui.grid.sara.nl
+ssh hhu@trui.grid.surfsara.nl
 ```
 
 * Create a proxy valid for a week:
@@ -148,7 +148,7 @@ globus-url-copy -vb gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/pr
 globus-url-copy -vb -cd -r gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.nl/tropomi/haili/testdir/ file:///${PWD}/testdir/ # transfer a directory from the Grid Storage to the UI or worker node
 ```
 
-> Run the Grid job again and fetch the output image from the Grid storage this time ...
+> Exercise: Run the Grid job again and fetch the output image from the Grid storage this time ...
 
 * Recursive upload
 
@@ -240,7 +240,7 @@ I WANT | NGI_NL | ALL | ALL | ALL | ALL
 * Login to the Softdrive UI with the tropomi account `s5p`:
 
 ```sh
-ssh s5p@softdrive.grid.sara.nl
+ssh s5p@softdrive.grid.surfsara.nl
 ```
 
 * Install `gcc-4.8.5` `netcdf-4.3.3.1` `netcdf-fortran-4.4.2` to your cvmfs user path:
@@ -275,7 +275,7 @@ conda install netcdf4 h5py
 publish-my-softdrive
 ```
 
-The software will become available on the UI and Grid worker nodes after ~ an hour. Check from ui.grid.sara.nl with `ls /cvmfs/softdrive.nl/s5p/`
+The software will become available on the UI and Grid worker nodes after ~ an hour. Check from trui.grid.surfsara.nl with `ls /cvmfs/softdrive.nl/s5p/`
 
 * Add the install location in the Grid job wrapper, Makefile, bash_profile:
 
@@ -318,14 +318,14 @@ This approach is based on a wrapper script for the arrangement of subsequent Fra
 #### Prerequisites
 
 To be able to run the Fractals example, you must have:
-* An account on the UI (ui.grid.sara.nl)  
+* An account on `trui` (trui.grid.surfsara.nl)  
 * A Grid certificate
 * A VO membership for /projects.nl/tropomi 
 * An account on PiCaS 
 
 #### Preparation
 
-* Login to the ui and get the complete example:
+* Login to trui and get the complete example:
  
 ```sh
 cp -r /tmp/tropomi/pilot_picas_fractals/ .
@@ -378,7 +378,7 @@ This example includes a bash script (createTokens) that generates a sensible par
 ```sh
 python createTokens.py /tmp/tmp.fZ33Kd8wXK $PICAS_DB $PICAS_USR $PICAS_USR_PWD  # replace with your /tmp/tmp.XXX file, picas database name, picas username and picas password
 ```
-Check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils/  
+Check the tropomi database here: https://picas-tropomi.grid.surfsara.nl:6984/_utils/
 The tokens must have been uploaded there.
 
 * Create the Views (pools):
@@ -427,14 +427,14 @@ master.sh  # starts the application
 
 * Submit the pilot jobs:
 
-a) Execution on ui.grid.sara.nl for debugging (or other machine with python >=2.6):
+a) Execution on trui.grid.surfsara.nl for debugging (or other machine with python >=2.6):
 
 ```sh
 cd sandbox/
 . startpilot.sh $PICAS_DB $PICAS_USR $PICAS_USR_PWD 
 ```
 
-Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils/  
+Refresh and check the tropomi database here: https://picas-tropomi.grid.surfsara.nl:6984/_utils/  
 Select the "overview_total" view and refresh.   
 The first token must be locked. While the UI is processing some tokens, start the pilot jobs on the Grid with a new terminal in order to process the rest of the tokens (in parallel). See next section.
 
@@ -470,10 +470,6 @@ Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_
 https://picas-tropomi.grid.surfsara.nl:6984/_utils/index.html
 
 All the pilot job scripts should be updated with the correct URL above of the dedicated Tropomi-PiCaS.
-
-* Current databases:  
-  * Production: `tropomi_input`, `tropomi_processing`
-  * Testing: `tropomi`, `tropomi_testing`
 
 The databases and all the document revisions have been migrated from the generic PiCaS instance. Access to the generic PiCaS instance is disabled to make sure that there are no conflicts with document updates on different locations.  
 
@@ -745,7 +741,7 @@ start_proxy_renewal
 ### Grid storage graphs
 
 * dCache status: http://web.grid.sara.nl/fes.php 
-* dCache VO activity: http://web.grid.sara.nl/dcache.php (browse to overige->tropomi)
+* dCache VO activity: http://web.grid.sara.nl/dcache.php (select VO view: Tropomi)
 
 ### Reprocessing workflow
 
