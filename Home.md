@@ -750,7 +750,7 @@ Reprocessing analysis and L1b data replacement will be based on Dataset/year bas
 1) Turn off the continuous daily processing, not to interfere with data replacement process.
 2) Start the download of the the new L1b Dataset/year and upload to the Grid storage via the 'trui' control center.
 3) Once all new L1b Dataset/year is uploaded to the Grid storage and *before your start with the staging & re-processing analysis*, inform us via email (send to: Natalie, Coen and helpdesk in the cc). This step is very important because we will cleanup your writetapepool (to be ready for resuming the continuous daily processing) and make any necessary preparations from our side to optimise your big staging bulk. 
-4) Stage the whole new Dataset/year (150TiB) and pin it for a year. All data will be written to the writetapepool (disk). 
+4) Stage the whole new Dataset/year (150TiB) and pin it for a year. All data will be written to the readtapepool (disk). 
 5) Once the whole Dataset/year (150TiB) is online, start your re-processing or testing workflows.
 6) In parallel with 5), turn on the continuous daily processing. 
 7) Before the next data replacement cycle, unpin the previous Dataset/year. 
