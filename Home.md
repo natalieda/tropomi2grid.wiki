@@ -653,7 +653,7 @@ NB: In case that you plan to stage a big bulk of data, then **submit each chunk 
 
 * The pin lifetime is set in seconds, in this example script the requested pin time is a week (or 604800 sec).  You can edit the desired pin time in line 55 inside `stage.py`:
 
-`(status, token) = context.bring_online(surls, 604800, 86400, True)` => the pin time is the 2nd argument of bring_online function
+`(status, token) = context.bring_online(surls, 604800, 604800, True)` => the pin time is the 2nd argument of bring_online function
 
 NB: The pin lifetime counts from the moment you submit the request independent to the actual time that the files are on disk.
 
