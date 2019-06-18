@@ -464,6 +464,54 @@ uberftp -ls gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/projects.n
 The pilot jobs recursively generate an image based on parameters received from PiCas.  
 Refresh and check the tropomi database here: https://nosql01.grid.sara.nl:6984/_utils and browse through the different Picas views.
 
+### Combined Picas databases  
+
+Accessing multiple databases from the same script is possible with the couchdb package. The different databases should be defined in the config file, e.g.:   
+
+```sh
+cat picasconfigcombined.py
+```  
+>PICAS_HOST_URL="https://picas-tropomi.grid.surfsara.nl:6984/"    
+ PICAS_DATABASE="nataliedb"  
+ PICAS_DATABASE2="openstack_tests"    
+ PICAS_USERNAME="natalie_user"    
+ PICAS_PASSWORD="..."   
+
+An example snippet to parse the tokens of two different databases in a certain view is:
+
+```sh
+import couchdb
+import picasconfigcombined
+url=picasconfigcombined.PICAS_HOST_URL
+username=picasconfigcombined.PICAS_USERNAME
+password=picasconfigcombined.PICAS_PASSWORD
+dbname=picasconfigcombined.PICAS_DATABASE
+dbname2=picasconfigcombined.PICAS_DATABASE2
+db = couchdb.Database(url + "/" + dbname)
+db2 = couchdb.Database(url + "/" + dbname2)
+db.resource.credentials = (username, password)
+db2.resource.credentials = (username, password)
+db
+ #<Database u'nataliedb'>
+db2
+ #<Database u'openstack_tests'>
+
+v=db.iterview("Monitor" + "/" + "todo", 100)
+to_show=[]
+for x in v:
+    doc = db[x['key']]
+    to_show.append(doc)
+to_show
+
+v2=db2.iterview("Monitor" + "/" + "todo", 100)
+to_show2 = []
+for x in v2:
+    doc = db2[x['key']]
+    to_show2.append(doc)
+to_show2
+
+```
+
 ## <a name="tropomi-picas"></a>Dedicated Tropomi-PiCaS 
 
 * Login with the existing username to the dedicated PiCaS instance in this URL:   
