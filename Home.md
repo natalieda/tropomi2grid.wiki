@@ -747,6 +747,18 @@ Next to the reservation, you can also submit jobs to the generic Grid cluster wi
 
 ## <a name="ecmwf-download"></a>ECMWF download 
 
+We will 
+
+* Create a token 
+* Install rclone
+* Transfer data 
+
+### Create a token
+
+
+### Install rclone
+
+### Transfer data 
 
 
 ## <a name="miscellaneous"></a>Miscellaneous
