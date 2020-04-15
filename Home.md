@@ -13,6 +13,7 @@
 * [Grid toolkit installation](#toolkit) <br>
 * [Staging data](#staging) <br>
 * [Gina reservation](#reservation) <br>
+* [ECMWF download](#ecmwf-download) <br>
 * [Miscellaneous](#miscellaneous) <br>
 
 ## <a name="grid"></a>How does Grid work 
@@ -743,6 +744,10 @@ Next to the reservation, you can also submit jobs to the generic Grid cluster wi
 #Requirements=(RegExp("gina.sara.nl:8443/cream-pbs-long", other.GlueCEUniqueID));
 #Requirements=((RegExp("gina", other.GlueCEUniqueID))&&(other.GlueCEPolicyMaxWallClockTime >= 2160));  
 ```
+
+## <a name="ecmwf-download"></a>ECMWF download 
+
+
 
 ## <a name="miscellaneous"></a>Miscellaneous
 
