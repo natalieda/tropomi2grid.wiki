@@ -773,6 +773,14 @@ ssh username@trui.grid.surfsara.nl
 get-macaroon --url https://webdav.grid.surfsara.nl:2883/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/ --duration PT2H --chroot --proxy --permissions DOWNLOAD,UPLOAD,DELETE,MANAGE,LIST,READ_METADATA,UPDATE_METADATA --output rclone tokenfile_tropomi
 ```
 
+What happened?  
+`--url`: the path to the Grid storage that will be shared  
+`--duration`: the lifetime of the macaroon. In this case it is 2hours  
+`--chroot`: make specified path in url the root diectory, hiding upper dirs     
+`--proxy`: authenticatie with the local personal proxy    
+`--permissions`: actions allowd for anyone holding this macaroon on the specified url path   
+`--output`: when rclone is specified it will save an rclone config file with <name>.conf. If you use the same name for different macaroons it will overwrite the file (e.g. tokenfile_tropomi.conf). To prevent overwriting the file specify a different name in `--output rclone <name>`
+
 If the command executes successfully, it creates two files locally: 
 
 1) **~/macaroons.log**   
@@ -784,7 +792,7 @@ This file is created on the working directory and will be used in the next steps
 Optionally paste the shared link in your browser to verify that everything worked. For this:
 
 * Open the `./tokenfile_tropomi.conf` file and copy the token to clipboard. The token is the value of the variable `bearer_token` (copy the long string next to equal sign).
-* Paste in your browser: `https://webdav.grid.surfsara.nl:2883/?authz=PASTE-HERE-YOUR-TOKEN`
+* Paste this in your browser and hit enter: `https://webdav.grid.surfsara.nl:2883/?authz=PASTE-HERE-YOUR-TOKEN`
 
 Another way to verify your macaroon is your command line client rclone. Try the following command on trui:
 
@@ -798,7 +806,7 @@ Play with a few macaroons and once you feel confident, create the macaroon for o
 
 ### Install a webdav client
 
-Only WebDAV clients supports bearer tokens. For example curl, rclone and (read only) ordinary browsers such as Firefox. We recommend rclone client for working with your files with macaroon authentication.
+Only WebDAV clients support bearer tokens. For example curl, rclone and (read only) ordinary browsers such as Firefox. We recommend rclone client for working with your files with macaroon authentication.
 
 You can  install rclone on any machine without root access from [precompiled binary](https://rclone.org/install/). In order to transfer data from the ecmwf cluster, ask the local admins to install rclone system wide or install it on user space as:
 
@@ -824,23 +832,30 @@ We have created a macaroon (shared link) for our Grid storage directory on a SUR
 2) Start a data transfer from the ecmwf cluster to your macaroon directory on the Grid storage. You can either copy the files or sync the directories as mirror options:
 
 ```sh
-# Create a new directory to your destination 
-rclone --config=tokenfile_tropomi.conf mkdir tokenfile_tropomi:/tape/test-dir
+# Create a source directory `./test-dir/` locally and add some test files in it
+# Create a new directory in your destination directory
+rclone --config=tokenfile_tropomi.conf mkdir tokenfile_tropomi:/test-dir
 ```
 
 ```sh
 # Copy a single file from source to destination
-rclone --config=tokenfile_tropomi.conf copyto ./test-dir/src-file tokenfile_tropomi:/tape/test-dir/dest-file -P
+rclone --config=tokenfile_tropomi.conf copyto ./test-dir/src-file tokenfile_tropomi:/test-dir/dest-file -P
+# Check
+rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:/test-dir
 ```
 
 ```sh
-# Copy files from source to destination, skipping already copied. It will not remove files that exist in destination and not in source
-rclone --config=tokenfile_tropomi.conf copy ./test-dir1/ tokenfile_tropomi:/tape/test-dir1/ -P
+# Copy all files from source directory to destination, skipping already copied. It will not remove files that exist in destination and not in source
+rclone --config=tokenfile_tropomi.conf copy ./test-dir/ tokenfile_tropomi:/test-dir/ -P
+# Check
+rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:/test-dir
 ```
 
 ```sh
 # Make source and destination identical, modifying destination only. Destination is updated to match source and files that exist in destination and not in source will be removed
 rclone --config=tokenfile_tropomi.conf sync ./test-dir1/ tokenfile_tropomi:/tape/test-dir1/ -P
+# Check
+rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:/test-dir
 ```
 
 For further information on rclone commands checkout [rclone copy](https://rclone.org/commands/rclone_copy/) and [rclone sync](https://rclone.org/commands/rclone_sync/)
