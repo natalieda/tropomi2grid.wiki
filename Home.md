@@ -757,7 +757,7 @@ The proposed solution to transfer the data from the ECMWF cluster directly to th
 
 A shared link can be created on dCache with a method called macaroons. Macaroons are bearer tokens that authorize someone to access certain directories or files on dCache without a Grid certificate. A Macaroon may contain caveats that limit access. Such caveats can be based on the data path, the activities that may be performed with the data (list, download, upload, etc.), the IP address of the client, or a maximum validity period. To make it easy to obtain a Macaroon we’ve created a script called [get-macaroon](https://github.com/sara-nl/GridScripts/blob/master/get-macaroon) that you can run from our UIs (trui, spider-login, etc). 
 
-We will create a shared link for the ecmwf directory on the tropomi Grid storage that will be valid for one year to allow automation of data transfers. The user can create a macaroon based on his existing authentication which is for tropomi proxy authentication. Please note that the lifetime of your proxy does not limit the lifetime of the macaroon and you can create multiple macaroons with different permissions, paths, vality time, etc.
+We will create a shared link for the ecmwf directory on the tropomi Grid storage that will be valid for one year to allow automation of data transfers. The user can create a macaroon based on his existing authentication which is proxy authentication in case of tropomi. Please note that the lifetime of your proxy does not limit the lifetime of the macaroon and you can create multiple macaroons with different permissions, paths, vality time, etc.
 
 Here is an example on how to create a macaroon:
 
@@ -767,26 +767,26 @@ Here is an example on how to create a macaroon:
 ssh username@trui.grid.surfsara.nl
 ```
 
-* Create the macaroon by authenticating with your proxy:
+* Create the macaroon by authenticating with your proxy. Run this command:
 
 ```sh 
 get-macaroon --url https://webdav.grid.surfsara.nl:2883/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/ --duration PT2H --chroot --proxy --permissions DOWNLOAD,UPLOAD,DELETE,MANAGE,LIST,READ_METADATA,UPDATE_METADATA --output rclone tokenfile_tropomi
 ```
 
-This creates two files locally: 
+If the command executes successfully, it creates two files locally: 
 
-1) **~/macaroons.log** 
-This file is updated every time you create a new macaroon for logging purposes. Inside this file you will find information about the macaroon identifier, its expiry date, the relevant path and more.
+1) **~/macaroons.log**   
+This file is created for logging purposes and is updated every time you create a new macaroon. Inside this file you will find information about the macaroon identifier, its expiry date, the relevant path and more.
 
-2) **./tokenfile_tropomi.conf**
-This file is created on the working directory and will be used in the next step as configuration file for your webdav transfers. Inside this file you will find the actual token. Keep this safe as anyone holding this file can create the shared link and access the directory (and subdirectories) we specified upon creation.
+2) **./tokenfile_tropomi.conf**    
+This file is created on the working directory and will be used in the next steps as our configuration file for the webdav transfers. Inside this file you will find the actual token. Keep this safe as anyone holding this file can create the shared link and access the directory (and subdirectories) we specified upon creation with the permissions set in our get-macaroon command.
 
-Optionally paste the shared link in your browser to verify that everything worked:
+Optionally paste the shared link in your browser to verify that everything worked. For this:
 
-* Open the `./tokenfile_tropomi.conf` file and copy the token to clipboard. The token is the value of bearer_token (next to equal sign).
-* Paste in your browser: https://webdav.grid.surfsara.nl:2883/?authz=PASTE-HERE-YOUR-TOKEN
+* Open the `./tokenfile_tropomi.conf` file and copy the token to clipboard. The token is the value of the variable `bearer_token` (copy the long string next to equal sign).
+* Paste in your browser: `https://webdav.grid.surfsara.nl:2883/?authz=PASTE-HERE-YOUR-TOKEN`
 
-Another way to verify your macaroon is your command line rclone client. Try the following command:
+Another way to verify your macaroon is your command line client rclone. Try the following command on trui:
 
 ```sh
 rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:
@@ -794,11 +794,11 @@ rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:
 
 It should list the contents of the directory we used in our macaroon path.
 
-Play with a few macaroons and once you feel confident, create the macaroon for our ecmwf transfers. Replace the path with the path to the directory where the ecmwf data will be stored and change the duration to `--duration P365D`. 
+Play with a few macaroons and once you feel confident, create the macaroon for our ecmwf transfers. Replace the path with the path to the directory where the ecmwf data will be stored and change the duration to `--duration P365D` to set a year long lifetime for the token. 
 
 ### Install a webdav client
 
-Only a WebDAV clients supports bearer tokens. For example curl, rclone and (read only) ordinary browsers such as Firefox. We recommend rclone client for working with your files with macaroon authentication.
+Only WebDAV clients supports bearer tokens. For example curl, rclone and (read only) ordinary browsers such as Firefox. We recommend rclone client for working with your files with macaroon authentication.
 
 You can  install rclone on any machine without root access from [precompiled binary](https://rclone.org/install/). In order to transfer data from the ecmwf cluster, ask the local admins to install rclone system wide or install it on user space as:
 
