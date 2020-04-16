@@ -747,18 +747,103 @@ Next to the reservation, you can also submit jobs to the generic Grid cluster wi
 
 ## <a name="ecmwf-download"></a>ECMWF download 
 
-We will 
+The proposed solution to transfer the data from the ECMWF cluster directly to the tropomi Grid storage requires the following steps.
 
-* Create a token 
-* Install rclone
-* Transfer data 
+* Create a shared link 
+* Install a webdav client
+* Transfer data to dCache
 
-### Create a token
+### Create a shared link 
 
+A shared link can be created on dCache with a method called macaroons. Macaroons are bearer tokens that authorize someone to access certain directories or files on dCache without a Grid certificate. A Macaroon may contain caveats that limit access. Such caveats can be based on the data path, the activities that may be performed with the data (list, download, upload, etc.), the IP address of the client, or a maximum validity period. To make it easy to obtain a Macaroon we’ve created a script called [get-macaroon](https://github.com/sara-nl/GridScripts/blob/master/get-macaroon) that you can run from our UIs (trui, spider-login, etc). 
 
-### Install rclone
+We will create a shared link for the ecmwf directory on the tropomi Grid storage that will be valid for one year to allow automation of data transfers. The user can create a macaroon based on his existing authentication which is for tropomi proxy authentication. Please note that the lifetime of your proxy does not limit the lifetime of the macaroon and you can create multiple macaroons with different permissions, paths, vality time, etc.
 
-### Transfer data 
+Here is an example on how to create a macaroon:
+
+* Login to a UI where you have a valid proxy, e.g. trui
+
+```sh
+ssh username@trui.grid.surfsara.nl
+```
+
+* Create the macaroon by authenticating with your proxy:
+
+```sh 
+get-macaroon --url https://webdav.grid.surfsara.nl:2883/pnfs/grid.sara.nl/data/projects.nl/tropomi/natalie/ --duration PT2H --chroot --proxy --permissions DOWNLOAD,UPLOAD,DELETE,MANAGE,LIST,READ_METADATA,UPDATE_METADATA --output rclone tokenfile_tropomi
+```
+
+This creates two files locally: 
+
+1) **~/macaroons.log** 
+This file is updated every time you create a new macaroon for logging purposes. Inside this file you will find information about the macaroon identifier, its expiry date, the relevant path and more.
+
+2) **./tokenfile_tropomi.conf**
+This file is created on the working directory and will be used in the next step as configuration file for your webdav transfers. Inside this file you will find the actual token. Keep this safe as anyone holding this file can create the shared link and access the directory (and subdirectories) we specified upon creation.
+
+Optionally paste the shared link in your browser to verify that everything worked:
+
+* Open the `./tokenfile_tropomi.conf` file and copy the token to clipboard. The token is the value of bearer_token (next to equal sign).
+* Paste in your browser: https://webdav.grid.surfsara.nl:2883/?authz=PASTE-HERE-YOUR-TOKEN
+
+Another way to verify your macaroon is your command line rclone client. Try the following command:
+
+```sh
+rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:
+``` 
+
+It should list the contents of the directory we used in our macaroon path.
+
+Play with a few macaroons and once you feel confident, create the macaroon for our ecmwf transfers. Replace the path with the path to the directory where the ecmwf data will be stored and change the duration to `--duration P365D`. 
+
+### Install a webdav client
+
+Only a WebDAV clients supports bearer tokens. For example curl, rclone and (read only) ordinary browsers such as Firefox. We recommend rclone client for working with your files with macaroon authentication.
+
+You can  install rclone on any machine without root access from [precompiled binary](https://rclone.org/install/). In order to transfer data from the ecmwf cluster, ask the local admins to install rclone system wide or install it on user space as:
+
+```sh
+curl -O https://downloads.rclone.org/rclone-current-linux-amd64.zip
+unzip rclone-current-linux-amd64.zip
+cd rclone-*-linux-amd64
+```
+
+Test that the installation works with:
+
+```sh
+rclone --help
+rclone --version
+```
+
+### Transfer data to dCache
+
+We have created a macaroon (shared link) for our Grid storage directory on a SURFsara UI and installed the rclone on the ecmwf cluster client to enable transfers. We are ready to trigger data transfers between the ecmwf cluster and dCache without installing any of the Grid toolkit. Here are the steps (can be applied to any machine):
+
+1) Copy the token configuration file (e.g. tokenfile_tropomi.conf) to the ecmwf cluster. Make sure to keep this file safe and readable only to you.
+
+2) Start a data transfer from the ecmwf cluster to your macaroon directory on the Grid storage. You can either copy the files or sync the directories as mirror options:
+
+```sh
+# Create a new directory to your destination 
+rclone --config=tokenfile_tropomi.conf mkdir tokenfile_tropomi:/tape/test-dir
+```
+
+```sh
+# Copy a single file from source to destination
+rclone --config=tokenfile_tropomi.conf copyto ./test-dir/src-file tokenfile_tropomi:/tape/test-dir/dest-file -P
+```
+
+```sh
+# Copy files from source to destination, skipping already copied. It will not remove files that exist in destination and not in source
+rclone --config=tokenfile_tropomi.conf copy ./test-dir1/ tokenfile_tropomi:/tape/test-dir1/ -P
+```
+
+```sh
+# Make source and destination identical, modifying destination only. Destination is updated to match source and files that exist in destination and not in source will be removed
+rclone --config=tokenfile_tropomi.conf sync ./test-dir1/ tokenfile_tropomi:/tape/test-dir1/ -P
+```
+
+For further information on rclone commands checkout [rclone copy](https://rclone.org/commands/rclone_copy/) and [rclone sync](https://rclone.org/commands/rclone_sync/)
 
 
 ## <a name="miscellaneous"></a>Miscellaneous
