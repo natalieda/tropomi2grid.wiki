@@ -14,6 +14,7 @@
 * [Staging data](#staging) <br>
 * [Gina reservation](#reservation) <br>
 * [ECMWF download](#ecmwf-download) <br>
+* [SIF input download](#sif-input-download) <br>
 * [Miscellaneous](#miscellaneous) <br>
 
 ## <a name="grid"></a>How does Grid work 
@@ -860,6 +861,7 @@ rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:/test-dir
 
 For further information on rclone commands checkout [rclone copy](https://rclone.org/commands/rclone_copy/) and [rclone sync](https://rclone.org/commands/rclone_sync/)
 
+## <a name="sif-input-download"></a>SIF input download
 
 ## <a name="miscellaneous"></a>Miscellaneous
 
