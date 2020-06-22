@@ -931,7 +931,7 @@ The token above can be used to list, download or stage any data under the Grid s
 >  ```
 >  This command generates the token file "sif-band6.conf"
 
-Let's list our files on dCache using the token. Note that the root directory `/` in the commands below points to the Grid storage path that we used to generate the macaroon token ``/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01`:
+Let's list our files on dCache using the token. Note that the root directory `/` in the commands below points to the Grid storage path that we used to generate the macaroon token `/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01`:
 
 ```sh
 #browse to the directory where the token is located (or provide the path to the tokenfile in the `ada` commands that follow)
@@ -955,10 +955,10 @@ Let's find if there are any files on tape that need to be staged:
 
 ```sh
 #check all subdirectories
-ada --tokenfile sif-band6.conf --longlist /2017/ | grep ' NEARLINE' | awk '{print $1}'
-ada --tokenfile sif-band6.conf --longlist /2018/ | grep ' NEARLINE' | awk '{print $1}'
-ada --tokenfile sif-band6.conf --longlist /2019/ | grep ' NEARLINE' | awk '{print $1}'
-ada --tokenfile sif-band6.conf --longlist /2020/ | grep ' NEARLINE' | awk '{print $1}'
+ada --tokenfile sif-band6.conf --longlist /2017/ | grep ' NEARLINE' 
+ada --tokenfile sif-band6.conf --longlist /2018/ | grep ' NEARLINE' 
+ada --tokenfile sif-band6.conf --longlist /2019/ | grep ' NEARLINE' 
+ada --tokenfile sif-band6.conf --longlist /2020/ | grep ' NEARLINE' 
 ```
 
 We see that there are some files in "NEARLINE" state within each subdirectory that need to be staged before download. You can either stage the files one-by-one or in a batch from a file. Here are examples for both options
@@ -1003,7 +1003,7 @@ Submit a stage request for all the files inside "file-to-stage":
 ada --tokenfile sif-band6.conf --stage --from-file file-to-stage
 ```
 
-The files will start staging from tape to disk. You can check their starus with the listing command above.
+The files will start staging from tape to disk. You can check their status using the `ada --longlist` command.
 
 Once all files are "ONLINE_AND_NEARLINE", you can trigger the download on Spider with the following command:
 
@@ -1017,3 +1017,16 @@ cd /project/tropomi/Data/SIF
 rclone --config=sif-band6.conf copy sif-band6:/2020/ ./sif-band6-folder -P
 #you can stop and rerun the transfer command at will and it will be skipping already copied files
 ```
+
+Once the download is complete, you can release the staged files with:
+
+```sh
+ada --tokenfile sif-band6.conf --unstage --from-file file-to-stage
+```
+
+Further, investigate other ADA commands with:
+
+```sh
+ada --help
+```
+
