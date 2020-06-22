@@ -930,3 +930,23 @@ The token above can be used to list, download or stage any data under the Grid s
 >  get-macaroon --url https://webdav.grid.surfsara.nl:2883/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01 --proxy --chroot --duration P15D --permissions DOWNLOAD,LIST --output rclone sif-band6
 >  ```
 >  This command generates the token file "sif-band6.conf"
+
+Let's list our files on dCache using the token
+
+```sh
+#browse to the directory where the token is located (or provide the path to the tokenfile in the `ada` commands that follow)
+cd /project/tropomi/Data/SIF/
+
+#list the directory where our token allows permissions
+ada --tokenfile sif-band6.conf --list /
+#2017/
+#2018/
+#2019/
+#2020/
+
+#list with more details
+ada --tokenfile sif-band6.conf --longlist /
+
+#list a subfolder
+ada --tokenfile sif-band6.conf --longlist /2017
+```
