@@ -931,7 +931,7 @@ The token above can be used to list, download or stage any data under the Grid s
 >  ```
 >  This command generates the token file "sif-band6.conf"
 
-Let's list our files on dCache using the token
+Let's list our files on dCache using the token. Note that the root directory `/` in the commands below points to the Grid storage path that we used to generate the macaroon token ``/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01`.
 
 ```sh
 #browse to the directory where the token is located (or provide the path to the tokenfile in the `ada` commands that follow)
@@ -949,4 +949,28 @@ ada --tokenfile sif-band6.conf --longlist /
 
 #list a subfolder
 ada --tokenfile sif-band6.conf --longlist /2017
+```
+
+Let's find if there are any files on tape that need to be staged.
+
+```sh
+#check all subdirectories
+ada --tokenfile sif-band6.conf --longlist /2017/ | grep ' NEARLINE' | awk '{print $1}'
+ada --tokenfile sif-band6.conf --longlist /2018/ | grep ' NEARLINE' | awk '{print $1}'
+ada --tokenfile sif-band6.conf --longlist /2019/ | grep ' NEARLINE' | awk '{print $1}'
+ada --tokenfile sif-band6.conf --longlist /2020/ | grep ' NEARLINE' | awk '{print $1}'
+```
+
+We see that there are some files in "NEARLINE" state within each subdirectory that need to be staged before download. You can either stage the files one-by-one or in a batch from a file. Here are examples for both options
+
+```sh
+#stage files one by one
+ada --tokenfile sif-band6.conf --longlist /2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc
+#/2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc  2093647083  2020-01-09 00:08 UTC  tape  NEARLINE
+ada --tokenfile sif-band6.conf --stage /2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc
+#success
+#if we list the file again we see that the staging is triggered: tape→disk+tape
+ada --tokenfile sif-band6.conf --longlist /2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc
+#/2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc  2093647083  2020-01-09 00:08 UTC  tape→disk+tape  NEARLINE
+#Once the file is staged the locality will change to "ONLINE_AND_NEARLINE"
 ```
