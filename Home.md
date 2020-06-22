@@ -931,7 +931,7 @@ The token above can be used to list, download or stage any data under the Grid s
 >  ```
 >  This command generates the token file "sif-band6.conf"
 
-Let's list our files on dCache using the token. Note that the root directory `/` in the commands below points to the Grid storage path that we used to generate the macaroon token ``/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01`.
+Let's list our files on dCache using the token. Note that the root directory `/` in the commands below points to the Grid storage path that we used to generate the macaroon token ``/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01`:
 
 ```sh
 #browse to the directory where the token is located (or provide the path to the tokenfile in the `ada` commands that follow)
@@ -951,7 +951,7 @@ ada --tokenfile sif-band6.conf --longlist /
 ada --tokenfile sif-band6.conf --longlist /2017
 ```
 
-Let's find if there are any files on tape that need to be staged.
+Let's find if there are any files on tape that need to be staged:
 
 ```sh
 #check all subdirectories
@@ -963,8 +963,11 @@ ada --tokenfile sif-band6.conf --longlist /2020/ | grep ' NEARLINE' | awk '{prin
 
 We see that there are some files in "NEARLINE" state within each subdirectory that need to be staged before download. You can either stage the files one-by-one or in a batch from a file. Here are examples for both options
 
+### Stage files one by one with ADA
+
+List the properties of a tape file and submit a stage request:
+
 ```sh
-#stage files one by one
 ada --tokenfile sif-band6.conf --longlist /2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc
 #/2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc  2093647083  2020-01-09 00:08 UTC  tape  NEARLINE
 ada --tokenfile sif-band6.conf --stage /2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc
@@ -973,4 +976,44 @@ ada --tokenfile sif-band6.conf --stage /2020/S5P_OFFL_L1B_RA_BD8_20200105T163146
 ada --tokenfile sif-band6.conf --longlist /2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc
 #/2020/S5P_OFFL_L1B_RA_BD8_20200105T163146_20200105T181316_11553_01_010000_20200105T200222.nc  2093647083  2020-01-09 00:08 UTC  tape→disk+tape  NEARLINE
 #Once the file is staged the locality will change to "ONLINE_AND_NEARLINE"
+```
+
+Repeat for all files on tape one by one or better stage the files together with the method below.
+
+### Stage files from file
+
+Create a file to contain only the files on tape or "NEARLINE":
+
+```sh
+ada --tokenfile sif-band6.conf --longlist /2017 | grep ' NEARLINE' | awk '{print "/2017/" $1}' >> file-to-stage
+ada --tokenfile sif-band6.conf --longlist /2018 | grep ' NEARLINE' | awk '{print "/2018/" $1}' >> file-to-stage
+ada --tokenfile sif-band6.conf --longlist /2019 | grep ' NEARLINE' | awk '{print "/2019/" $1}' >> file-to-stage
+ada --tokenfile sif-band6.conf --longlist /2020 | grep ' NEARLINE' | awk '{print "/2020/" $1}' >> file-to-stage
+```
+
+List the files inside "file-to-stage" to verify their locality. It can take a while if the file contains many enties:
+
+```sh
+ada --tokenfile sif-band6.conf --longlist --from-file file-to-stage
+```
+
+Submit a stage request for all the files inside "file-to-stage":
+
+```sh
+ada --tokenfile sif-band6.conf --stage --from-file file-to-stage
+```
+
+The files will start staging from tape to disk. You can check their starus with the listing command above.
+
+Once all files are "ONLINE_AND_NEARLINE", you can trigger the download on Spider with the following command:
+
+```sh
+#start a screen session
+screen
+#browse to the download folder
+cd /project/tropomi/Data/SIF
+#start downloading the data with rclone. The command below will trigger 4 parallel transfers
+#rclone --config=sif-band6.conf copy sif-band6:/[source directory on Grid storage]/ [destination on Spider -P
+rclone --config=sif-band6.conf copy sif-band6:/2020/ ./sif-band6-folder -P
+#you can stop and rerun the transfer command at will and it will be skipping already copied files
 ```
