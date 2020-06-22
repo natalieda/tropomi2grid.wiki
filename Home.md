@@ -861,8 +861,6 @@ rclone --config=tokenfile_tropomi.conf ls tokenfile_tropomi:/test-dir
 
 For further information on rclone commands checkout [rclone copy](https://rclone.org/commands/rclone_copy/) and [rclone sync](https://rclone.org/commands/rclone_sync/)
 
-## <a name="sif-input-download"></a>SIF input download
-
 ## <a name="miscellaneous"></a>Miscellaneous
 
 ### Get job ID in token
@@ -922,4 +920,24 @@ Reprocessing analysis and L1b data replacement will be based on Dataset/year bas
 6) In parallel with 5), turn on the continuous daily processing. 
 7) Before the next data replacement cycle, unpin the previous Dataset/year. 
 
+## <a name="sif-input-download"></a>SIF input download
 
+We will use the ADA (Advanced dCache API) tool for the SIF band 6 data retrieval from dCache to Spider. ADA is based on the dCache API and the webdav protocol to access and process your data on dCache from any platform and with various authentication methods. 
+
+In this example we will use a so called 'macaroon' token to authenticate and work with dCache instead of a Grid proxy certificate in order to simplify the process. This token has been created for you and you can find it in the following project space location on Spider:
+
+```sh
+ls -l /project/tropomi/Data/SIF/sif-band6.conf
+#-rw-rw---- 1 tropomi-adanezi    tropomi-adanezi    782 Jun 22 17:40 sif-band6.conf
+```
+
+The token above can be used to list, download or stage any data under the Grid storage directory `/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01`. The specific token expires in 10 days (starting on 22/06/2020). This should be sufficient time to stage and download the data.
+
+> NB: In case that you need a new token after this one expires you can create it with the commands below:
+>  ```sh
+>  #create a proxy on Spider
+>  voms-proxy-init --voms projects.nl:/projects.nl/tropomi
+>  #create a new token to download data from Grid storage (optionally, change the duration time to match the desired expiration time
+>  get-macaroon --url https://webdav.grid.surfsara.nl:2883/pnfs/grid.sara.nl/data/projects.nl/tropomi/s5p/input_2/l1b/01 --proxy --chroot --duration P15D --permissions DOWNLOAD,LIST --output rclone sif-band6
+>  ```
+>  This command generates the token file "sif-band6.conf"
