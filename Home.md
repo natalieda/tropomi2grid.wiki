@@ -1026,7 +1026,7 @@ ada --help
 
 ## <a name="intel-compiler"></a>Intel compiler
 
-## Using the Intel compiler on Softdrive
+### Using the Intel compiler on Softdrive
 
 * Set the environment on Softdrive as:
 
@@ -1034,7 +1034,7 @@ ada --help
 . /opt/intel/parallel_studio_xe_2017/psxevars.sh intel64
 ```
 
-## Using the Intel compiler on Spider
+### Using the Intel compiler on Spider
 
 On Spider we have installed Intel Parallel Studio XE Cluster Edition for Linux 2019 on the login node that is connected to our license server. In order to test access and set the environment to use the intel compiler, run the command:
 
@@ -1042,7 +1042,7 @@ On Spider we have installed Intel Parallel Studio XE Cluster Edition for Linux 2
 . /opt/intel/parallel_studio_xe_2019/bin/psxevars.sh intel64
 ```
 
-## Using GCC9 
+### Using GCC9 
 
 On Spider we have multiple GCC versions. The gcc 4.8 will still be the default compiler in the system, but you can switch to version gcc 9 with the following command:
 
