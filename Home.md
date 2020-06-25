@@ -18,6 +18,7 @@
 * [Grid storage graphs](#grid-storage-graphs) <br>
 * [ECMWF download](#ecmwf-download) <br>
 * [SIF input download](#sif-input-download) <br>
+* [Intel compiler](#intel-compiler) <br>
 
 ## <a name="grid"></a>How does Grid work 
 
@@ -286,14 +287,6 @@ The software will become available on the UI and Grid worker nodes after ~ an ho
 ```sh 
 export PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/bin:/cvmfs/softdrive.nl/s5p/anaconda-2-2.4.0/bin:$PATH
 export LD_LIBRARY_PATH=/cvmfs/softdrive.nl/s5p/gcc-4.8.5/lib64:/cvmfs/softdrive.nl/s5p/netcdf-4.3.3.1/lib/:/cvmfs/softdrive.nl/s5p/netcdf-fortran-4.4.2/lib/:/cvmfs/softdrive.nl/s5p/anaconda-2-2.4.0/lib:$LD_LIBRARY_PATH
-```
-
-### Intel compiler
-
-* Set the environment on Softdrive as:
-
-```sh
-. /opt/intel/parallel_studio_xe_2017/psxevars.sh intel64
 ```
 
 ## <a name="picas"></a>PiCaS pilot jobs
@@ -1030,3 +1023,31 @@ Further, investigate other ADA commands with:
 ada --help
 ```
 
+
+## <a name="intel-compiler"></a>Intel compiler
+
+## Using the Intel compiler on Softdrive
+
+* Set the environment on Softdrive as:
+
+```sh
+. /opt/intel/parallel_studio_xe_2017/psxevars.sh intel64
+```
+
+## Using the Intel compiler on Spider
+
+On Spider we have installed Intel Parallel Studio XE Cluster Edition for Linux 2019 on the login node that is connected to our license server. In order to test access and set the environment to use the intel compiler, run the command:
+
+```sh
+. /opt/intel/parallel_studio_xe_2019/bin/psxevars.sh intel64
+```
+
+## Using GCC9 
+
+On Spider we have multiple GCC versions. The gcc 4.8 will still be the default compiler in the system, but you can switch to version gcc 9 with the following command:
+
+```sh
+scl enable devtoolset-9 bash
+export PATH="/opt/rh/devtoolset-9/root/usr/bin:${PATH}"
+
+``` 
