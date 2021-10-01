@@ -19,6 +19,7 @@
 * [ECMWF download](#ecmwf-download) <br>
 * [SIF input download](#sif-input-download) <br>
 * [Intel compiler](#intel-compiler) <br>
+* [Picas JSON error](#picas-json-error) <br>
 
 ## <a name="grid"></a>How does Grid work 
 
@@ -1049,5 +1050,51 @@ On Spider we have multiple GCC versions. The gcc 4.8 will still be the default c
 ```sh
 scl enable devtoolset-9 bash
 export PATH="/opt/rh/devtoolset-9/root/usr/bin:${PATH}"
-
 ``` 
+
+## <a name="picas-json-error"></a>Picas JSON error
+
+When querying or changing a design view from the web interface in a database that contains too many documents, this action triggers a load of re-indexing processes and possible timeouts with error *"Error: SyntaxError?: JSON.parse: unexpected character at line 1 column 1 of the JSON data"*.
+
+A possible solution is to purge the design document of the view that throws the error and recreate it. It doesn't have any impact on the tokens. Here is an example:
+
+-  1) Suppose that the affected views are tobiasb/todo, tobiasb/locked. Then we will purge the design document "tobiasb" and recreate it. **NB: Before deleting the views document, make sure that you are able to recreate it from your createviews scripts. If not, save the '_design/tobiasb' document locally, e.g. save the content of the field views in the document in a text editor.**  
+
+- 2) Purge the views document. This does not affect the tokens:
+
+```sh
+In [1]: import couchdb
+   ...: import picasconfig
+   ...: url=picasconfig.PICAS_HOST_URL
+   ...: username=picasconfig.PICAS_USERNAME
+   ...: password=picasconfig.PICAS_PASSWORD
+   ...: dbname=picasconfig.PICAS_DATABASE
+   ...: db = couchdb.Database(url + "/" + dbname)
+   ...: db.resource.credentials = (username, password)
+   ...:In [2]: db
+Out[2]: <Database u'tropomi_processing_2'>
+
+In [3]: to_purge_design_docs = []
+
+In [4]: to_purge_design_docs.append(db["_design/tobiasb"])
+
+In [5]: to_purge_design_docs
+   ...:
+Out[5]: [<Document u'_design/tobiasb'@u'2-cb9b25e441bb9a495c0b9a42e70c5553' {u'language': u'javascript', u'views': {u'all': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n       if (doc.lock == 0 && doc.done == 0){\n          emit(\'todo\', [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n       }\n       if(doc.lock > 0 && doc.done == 0) {\n          emit(\'locked\', [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n       }\n       if(doc.lock > 0 && doc.done > 0 && parseInt(doc.exit_code) == 0) {\n          emit(\'done\', [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n       } \n       if(doc.lock > 0 && doc.done > 0 && parseInt(doc.exit_code) != 0&& parseInt(doc.exit_code) != 64) {\n          emit(\'error\', [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n       }\n       if(doc.lock > 0 && doc.done > 0 && parseInt(doc.exit_code) == 64) {\n          emit(\'empty\', [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n       }\n       if(doc.done < 0) {\n          emit(\'waiting\',[doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n       }\n   }\n}\n', u'reduce': u'function (key, values, rereduce) {\n    var stats = {number: 0};\n    if (rereduce) {\n        for(var i=0; i < values.length; i++) {\n            stats.number += values[i].number;\n        }\n        return stats;\n   }\n   stats.number=values.length\n   return stats;\n}\n'}, u'locked': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n    if(doc.lock > 0 && doc.done == 0) {\n      emit(doc._id, [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n    }\n  }\n}\n'}, u'waiting': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n    if(doc.lock == 0 && doc.done < 0) {\n      emit(doc._id, [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n    }\n  }\n}\n'}, u'done': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n    if(doc.lock > 0 && doc.done > 0  && parseInt(doc.exit_code) == 0) {\n      emit(doc._id, [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n    }\n  }\n}\n'}, u'error': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n    if(doc.lock > 0 && doc.done > 0 && parseInt(doc.exit_code) != 0 && parseInt(doc.exit_code) != 64) {\n      emit(doc._id, [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n    }\n  }\n}\n'}, u'todo': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n    if(doc.lock == 0 && doc.done == 0) {\n      emit(doc._id, doc._id);\n    }\n  }\n}\n'}, u'empty': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n    if(doc.lock > 0 && doc.done > 0 && parseInt(doc.exit_code) == 64) {\n      emit(doc._id, [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n    }\n  }\n}\n'}, u'deleteme': {u'map': u'function(doc) {\n   if(doc.type == "token" && (doc.algorithm=="ch4") && (doc.version_algorithm==9)  && (doc.user == "tobiasb" || doc.user =="tobiasb")) {\n    if(doc.lock > 0 && doc.done > 0  && parseInt(doc.exit_code) == 0) {\n      emit(doc._id, [doc.algorithm, doc.orbitid, doc.runid, doc.version_algorithm]);\n    }\n  }\n}\n'}}}>]
+
+In [6]: db.purge(to_purge_design_docs)
+   ...:
+
+Out[6]:
+{u'purge_seq': 159,
+ u'purged': {u'_design/tobiasb': [u'2-cb9b25e441bb9a495c0b9a42e70c5553']}}
+```
+
+- 3) Finally recreate the purged design document either from your python client or from the ui as:
+     Press new document and add the following fields:
+ 
+    ```
+       _id: _design/tobiasb
+       language: javascript
+       views: <PASTE HERE THE CONTENT SAVED IN YOUR EDITOR in step i)>
+    ```
