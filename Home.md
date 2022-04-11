@@ -1136,3 +1136,41 @@ dirac-wms-job-status -f jobIds
 dirac-wms-job-get-output [jobID]
 dirac-wms-job-get-output -f jobIds
 ```
+
+### Dirac Extras
+
+* Get more detailed information for a particular job status:
+
+```sh
+dirac-wms-job-logging-info [jobID]
+```
+
+* Kill a particular job:
+
+```sh
+dirac-wms-job-kill [jobID]
+```
+
+* Get the JDL file of a submitted job:
+
+```sh
+dirac-wms-job-get-jdl [jobID]
+```
+
+* Track progress of submitted jobs:
+
+```sh
+dirac-wms-job-status -f jobIds  | awk '{print $5}' | sort | uniq --count 
+```
+
+* Track amount of `done` jobs:
+
+```sh
+watch -n 60 'dirac-wms-job-status -f jobIds  | grep -c "Status=Done;"' 
+```
+
+* Submit multiple jobs of a certain JDL type:
+
+```sh
+for i in {1..100}; do dirac-wms-job-submit parametric.jdl -f jobIds; done
+```
