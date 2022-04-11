@@ -1174,3 +1174,38 @@ watch -n 60 'dirac-wms-job-status -f jobIds  | grep -c "Status=Done;"'
 ```sh
 for i in {1..100}; do dirac-wms-job-submit parametric.jdl -f jobIds; done
 ```
+
+### Migration from glite to Dirac
+
+#### 1. Convert all of the JDLs 
+
+An example of the requirements needed in the new Dirac format is given below. The "run_ch4.jdl" would look like:
+
+```sh
+[
+  Site = "GRID.SURF.nl";         #Job destination site
+  NumberOfProcessors = 1;        #Number of cores on a single node, options: 1,2,4,or 8
+  Tags = {"long"};               #Queue name, long default walltime is 96 hours
+
+  Type = "Job";
+  JobName = "Parametric";    
+  ParameterStart=0;
+  ParameterStep=1;
+  Parameters=50;
+  
+  Executable = "/bin/sh";
+  Arguments = "startpilot.sh ch4";
+  Stdoutput = "parametricjob.out";
+  StdError = "parametricjob.err";
+  InputSandbox = {"sandbox/couchdb.tar","sandbox/picas.tar","sandbox/startpilot.sh","sandbox/pilot.py","sandbox/master.sh","sandbox/picasconfig.py","sandbox/run_tropomi_ch4.sh","sandbox/copy_tropomi_ch4.py","sandbox/geolocate_subset.py", "sandbox/plot_s5p_l2_ch4.py"};  
+  OutputSandbox = {"parametricjob.out", "parametricjob.err"};
+]
+```
+ 
+Please note that only the three first lines are necessary requirements and all the rest in old JDLs should be removed.
+
+####2. Adjust cron jobs
+
+The jobsubmission commands need to be converted from glite to Dirac in all scripts, including the cron jobs.
+
+####3. Update the function handling the JobID on Picas
