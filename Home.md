@@ -20,6 +20,7 @@
 * [SIF input download](#sif-input-download) <br>
 * [Intel compiler](#intel-compiler) <br>
 * [Picas JSON error](#picas-json-error) <br>
+* [Dirac usage](#dirac-usage) <br>
 
 ## <a name="grid"></a>How does Grid work 
 
