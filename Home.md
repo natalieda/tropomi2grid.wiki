@@ -1204,8 +1204,22 @@ An example of the requirements needed in the new Dirac format is given below. Th
  
 Please note that only the three first lines are necessary requirements and all the rest in old JDLs should be removed.
 
-####2. Adjust cron jobs
+#### 2. Adjust cron jobs
 
 The jobsubmission commands need to be converted from glite to Dirac in all scripts, including the cron jobs.
 
-####3. Update the function handling the JobID on Picas
+#### 3. Update the function handling the JobID on Picas
+
+In order to save the job URL when a token is locked follow these steps:
+
+* In your picas library (picas.tar) edit the script `modifiers.py`:
+  * Add this import on top:
+  `import os`
+  * Find the function `lock()` of the `BasicTokenModifier` class and replace the following line: 
+
+  ```sh
+  wms_jobid = environ.get("GLITE_WMS_JOBID") 
+  # replace with the following command to fetch the Dirac job ID
+  wms_jobid = os.popen('cat job.info | grep JobID | cut -f 2 -d "="').read().strip()
+  ```               
+* Save the script and tar picas library again to ship it in your sandbox
