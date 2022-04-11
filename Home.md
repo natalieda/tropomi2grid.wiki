@@ -20,7 +20,7 @@
 * [SIF input download](#sif-input-download) <br>
 * [Intel compiler](#intel-compiler) <br>
 * [Picas JSON error](#picas-json-error) <br>
-* [Dirac usage](#dirac-usage) <br>
+* [Migration to Dirac](#migration-to-Dirac) <br>
 
 ## <a name="grid"></a>How does Grid work 
 
@@ -1099,3 +1099,40 @@ Out[6]:
        language: javascript
        views: <PASTE HERE THE CONTENT SAVED IN YOUR EDITOR in step i)>
     ```
+
+## <a name="migration-to-dirac"></a>Migration to Dirac
+
+### Dirac basics
+
+* Always enable first the dirac environment on the UI before using the Dirac commands. This can be placed in your bashrc file after 
+the project is fully migrated:
+
+```sh
+source /etc/diracosrc
+```
+
+* Create a Dirac proxy. This step will be automated on `trui` once the project is migrated:
+
+```sh
+dirac-proxy-init -g tropomi_user -M --valid 168:00
+```
+
+* Submit a Dirac job and save the jobID in the `jobIds` local file:
+
+```sh
+dirac-wms-job-submit parametric.jdl -f jobIds
+```
+
+* Check the status a Dirac job or a list of jobs:
+
+```sh
+dirac-wms-job-status [jobID]
+dirac-wms-job-status -f jobIds
+```
+
+* Get the output of a Dirac job or a list of jobs:
+
+```sh
+dirac-wms-job-get-output [jobID]
+dirac-wms-job-get-output -f jobIds
+```
