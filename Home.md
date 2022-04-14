@@ -1145,10 +1145,11 @@ dirac-wms-job-get-output -f jobIds
 dirac-wms-job-logging-info [jobID]
 ```
 
-* Kill a particular job:
+* Delete a job or a list of jobs from the queue, if running it will be killed:
 
 ```sh
-dirac-wms-job-kill [jobID]
+dirac-wms-job-delete [jobID]
+dirac-wms-job-delete -f jobIds
 ```
 
 * Get the JDL file of a submitted job:
