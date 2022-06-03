@@ -1114,7 +1114,7 @@ source /etc/diracosrc
 * Create a Dirac proxy. This step will be automated on `trui` once the project is migrated:
 
 ```sh
-dirac-proxy-init -g tropomi_user -M --valid 168:00
+dirac-proxy-init -b 2048 -g tropomi_user -M --valid 168:00
 ```
 
 * Submit a Dirac job and save the jobID in the `jobIds` local file:
