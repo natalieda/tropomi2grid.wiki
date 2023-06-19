@@ -21,6 +21,8 @@
 * [Intel compiler](#intel-compiler) <br>
 * [Picas JSON error](#picas-json-error) <br>
 * [Migration to Dirac](#migration-to-Dirac) <br>
+* [Migration to Couchdb3](#migration-to-couchdb3) <br>
+
 
 ## <a name="grid"></a>How does Grid work 
 
@@ -1224,3 +1226,39 @@ In order to save the job URL when a token is locked follow these steps:
   wms_jobid = os.popen('cat job.info | grep JobID | cut -f 2 -d "="').read().strip()
   ```               
 * Save the script and tar picas library again to ship it in your sandbox
+
+## <a name="migration-to-couchdb3"></a>Migration to Couchdb3
+
+The Picas server has been migrated from CouchDB version 1.7.1 to CouchDB version 3.3.2. The new CouchDB version offers new features and optimisations. A summary of some changes that may affect user functionalities can be found [here](https://doc.grid.surfsara.nl/en/latest/Pages/Practices/picas/picas_changes_1to3.html).
+
+### Query the reduce function for a certain view
+
+* From the Web interface
+
+In the old Couchdb 1 environment you had to browse into the view document and check the reduce box as shown below:
+![design-views-before](https://github.com/natalieda/tropomi2grid/assets/12894031/baa1807e-b230-4c44-ad85-4ed4c3cf36bc)
+
+In the new Couchdb 3 environment the reduce function can be found with the steps below:
+![design-views-after](https://github.com/natalieda/tropomi2grid/assets/12894031/0d187898-d9d3-4521-af7c-e9bdf4f4beeb)
+
+* From command-line, the REST API:
+
+The same result can be retrieved from command line with the following curl command. In this example, the authentication details are parsed in a netrc file:
+
+```sh
+$ cat .netrc-picas-tropomi
+
+machine picas-tropomi.grid.surfsara.nl
+login USERNAME
+password PASSWORD
+
+$ curl --silent --netrc-file .netrc-picas-tropomi -X GET https://picas-tropomi.grid.surfsara.nl:6984/tropomi_input_2/_design/Monitor/_view/overview_total?group=true
+
+{"rows":[
+{"key":"todo","value":124895}
+]}
+```
+
+
+
+
