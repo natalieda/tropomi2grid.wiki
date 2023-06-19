@@ -1236,10 +1236,10 @@ The Picas server has been migrated from CouchDB version 1.7.1 to CouchDB version
 * From the Web interface
 
 In the old Couchdb 1 environment you had to browse into the view document and check the reduce box as shown below:
-![design-views-before](https://github.com/natalieda/tropomi2grid/assets/12894031/baa1807e-b230-4c44-ad85-4ed4c3cf36bc)
+![design-views-before](https://github.com/natalieda/tropomi2grid/assets/12894031/8205d492-c87a-4811-91c8-602b75b29fc9)
 
 In the new Couchdb 3 environment the reduce function can be found with the steps below:
-![design-views-after](https://github.com/natalieda/tropomi2grid/assets/12894031/0d187898-d9d3-4521-af7c-e9bdf4f4beeb)
+![design-views-after](https://github.com/natalieda/tropomi2grid/assets/12894031/391706d9-644b-413e-9a53-0f4e8941b2fe)
 
 * From command-line, the REST API:
 
