@@ -20,7 +20,7 @@
 * [SIF input download](#sif-input-download) <br>
 * [Intel compiler](#intel-compiler) <br>
 * [Picas JSON error](#picas-json-error) <br>
-* [Migration to Dirac](#migration-to-Dirac) <br>
+* [Migration to Dirac](#migration-to-dirac) <br>
 * [Migration to Couchdb3](#migration-to-couchdb3) <br>
 
 
