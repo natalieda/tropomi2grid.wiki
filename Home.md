@@ -1227,6 +1227,15 @@ In order to save the job URL when a token is locked follow these steps:
   ```               
 * Save the script and tar picas library again to ship it in your sandbox
 
+#### Monitor Dirac jobs from web browser
+
+* Open the following link from your Firefox browser where your Grid certificate is installed: https://dirac.surfsara.nl/
+* From the left pane select: Applications -> Job Monitor
+* In the new page that is displayed: 
+  * To get all tropomi jobs status select : OwnerGroup -> tropomi_user
+  * To get your own jobs status select: Owner -> [your_username] 
+* Click "Submit" on the bottom left page
+
 ## <a name="migration-to-couchdb3"></a>Migration to Couchdb3
 
 The Picas server has been migrated from CouchDB version 1.7.1 to CouchDB version 3.3.2. The new CouchDB version offers new features and optimisations. A summary of some changes that may affect user functionalities can be found [here](https://doc.grid.surfsara.nl/en/latest/Pages/Practices/picas/picas_changes_1to3.html).
